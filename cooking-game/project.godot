@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Colors="*uid://bbdiinwh386y6"
+DialogueManager="*uid://byknrju77w4cu"
+OrderTexts="*uid://c6yd7424mqhu0"
 
 [display]
 

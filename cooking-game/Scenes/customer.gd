@@ -2,6 +2,8 @@ extends CharacterBody3D
 class_name Customer
 @onready var body: MeshInstance3D = $Body
 @onready var head: MeshInstance3D = $Body/Head
+@onready var letter_display_timer_2: Timer = $LetterDisplayTimer2
+@onready var label: Label3D = $Label3D
 
 var menuItem
 var order = []
@@ -14,34 +16,46 @@ var orderShown = false
 var material = StandardMaterial3D.new()
 var color: Color = Color.WHITE
 
+var letter_time = 0.03
+var space_time = 0.06
+var punctuation_time = 0.2
+var text = ""
+var letter_index = 0
+
+signal finished_displaying()
+
 func _ready() -> void:
+	label.visible = false
+	label.text = ""
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.width = 750.0
+	
+	# set customer color
 	color = Colors.get_color()
 	material.albedo_color = color
 	head.material_override = material
 	body.material_override = material
 	
+	# set customer order
 	menuItem = Meal.menuList.pick_random()
 	order = menuItem["order"]
-	var text = ""
-	for item in order:
-		text += Food.FOOD_TYPES.keys()[item] + " "
-		pass
-	$Label3D.text = text
+	text = OrderTexts.get_order_text(menuItem["name"])
 	
 func interact():
 	if not orderShown:
+		display_text(text)
+		print("displaying order text")
 		orderShown = true
-		$Label3D.visible = true
+		#$Label3D.visible = true
 	elif not orderWasTaken:
 		Colors.release_color(color)
 		orderWasTaken = true
 		orderTaken.emit(self)
 
-
 func walkTo(pos: Vector3):
 	targetPos = pos
 	hasTarget = true
-	
+
 	
 func _physics_process(delta: float) -> void:
 	if hasTarget:
@@ -58,3 +72,53 @@ func _physics_process(delta: float) -> void:
 			velocity.z = direction.z * speed
 
 	move_and_slide()
+
+
+# -------------- Dialogue stuff ---------------------
+
+func display_text(text_to_display: String):
+	letter_display_timer_2.stop()
+
+	text = text_to_display
+	letter_index = 0
+	label.text = ""
+
+	letter_display_timer_2.one_shot = true
+	if not letter_display_timer_2.timeout.is_connected(_on_letter_display_timer_2_timeout):
+		letter_display_timer_2.timeout.connect(_on_letter_display_timer_2_timeout)
+
+	label.visible = true
+	_display_letter()
+
+
+func _display_letter():
+	if letter_index >= text.length():
+		finished_displaying.emit()
+		_hide_dialogue_after_delay()
+		return
+
+	var current_letter = text[letter_index]
+	label.text += current_letter
+	letter_index += 1
+
+	if letter_index >= text.length():
+		finished_displaying.emit()
+		_hide_dialogue_after_delay()
+		return
+
+	match current_letter:
+		"!", ".", ",", "?":
+			letter_display_timer_2.start(punctuation_time)
+		" ":
+			letter_display_timer_2.start(space_time)
+		_:
+			letter_display_timer_2.start(letter_time)
+
+
+func _hide_dialogue_after_delay():
+	await get_tree().create_timer(5.0, false).timeout
+	label.visible = false
+
+
+func _on_letter_display_timer_2_timeout() -> void:
+	_display_letter()
