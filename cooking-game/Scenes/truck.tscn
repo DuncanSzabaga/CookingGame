@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bmaecic4ektqe" path="res://Scenes/objects/grill.tscn" id="1_0a3wb"]
 [ext_resource type="PackedScene" uid="uid://cjcayhs1473m2" path="res://Scenes/objects/box.tscn" id="1_ncoh0"]
+[ext_resource type="PackedScene" uid="uid://b2xooic8nil0t" path="res://Scenes/objects/plates.tscn" id="3_gyc6o"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7nkkn"]
 
@@ -234,3 +235,6 @@ area_attenuation = 1.701
 
 [node name="Grill" parent="." unique_id=2003931701 instance=ExtResource("1_0a3wb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3440607, 0.238, 2.380019)
+
+[node name="Plates" parent="." unique_id=1625890783 groups=["Plates"] instance=ExtResource("3_gyc6o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.416, 1.025, -2.391)

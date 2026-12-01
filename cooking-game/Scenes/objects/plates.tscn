@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b2xooic8nil0t"]
+
+[ext_resource type="CylinderMesh" uid="uid://dqr8o2ux22ws8" path="res://plate.tres" id="1_pwcdu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b6l7d"]
+size = Vector3(1, 0.3, 1)
+
+[node name="Plates" type="StaticBody3D" unique_id=265168043]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=63981199]
+mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2045215001]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1160025056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=154742075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=486123539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1165343305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=1035965199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
+mesh = ExtResource("1_pwcdu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=935767458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01008606, 0.097033694, 0)
+shape = SubResource("BoxShape3D_b6l7d")

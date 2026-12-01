@@ -59,7 +59,14 @@ func _unhandled_input(event: InputEvent) -> void:
 					heldObject = food
 					heldObject.freeze = true
 					heldObject.collision_mask = 0
-					pass
+				elif heldObject.is_in_group("Plates"):
+					var check = get_tree().current_scene.get_node_or_null("Meal")
+					if check == null:
+						var plate = preload("uid://beh5k7nckfs7i").instantiate()
+						get_tree().current_scene.add_child(plate)
+						plate.position = heldObject.position
+						plate.position.x -= 1.5
+					heldObject = null
 				else:
 					heldObject = null
 
