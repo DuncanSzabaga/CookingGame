@@ -15,13 +15,23 @@ sky_material = SubResource("ProceduralSkyMaterial_05as6")
 
 [sub_resource type="Environment" id="Environment_4mnpp"]
 background_mode = 2
+background_color = Color(0, 1, 1, 1)
 sky = SubResource("Sky_5ymk8")
-glow_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.36228883, 0.88969415, 0.99999994, 1)
+fog_density = 1.0
+fog_depth_curve = 0.73204297
+fog_depth_begin = 0.0
+fog_depth_end = 1692.9
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iaa7r"]
 size = Vector3(60, 1, 60)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ymk8"]
+albedo_color = Color(0.36847022, 0.4792263, 0, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_iaa7r"]
+material = SubResource("StandardMaterial3D_5ymk8")
 size = Vector3(60, 1, 60)
 
 [node name="MainLevel" type="Node3D" unique_id=1696884663]
@@ -63,7 +73,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_iaa7r")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ground" unique_id=130269555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.58834076, 0)
 mesh = SubResource("BoxMesh_iaa7r")
 
 [node name="dayTimer" type="Timer" parent="." unique_id=603564883]

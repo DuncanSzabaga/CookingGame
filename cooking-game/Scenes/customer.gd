@@ -10,8 +10,8 @@ var order = []
 var speed = 3
 var targetPos: Vector3
 var hasTarget = false
-signal orderTaken(customer)
 var orderWasTaken = false
+var orderWasCompleted = false
 var orderShown = false
 var material = StandardMaterial3D.new()
 var color: Color = Color.WHITE
@@ -21,7 +21,10 @@ var space_time = 0.06
 var punctuation_time = 0.2
 var text = ""
 var letter_index = 0
+var is_talking = false
 
+signal orderTaken(customer)
+signal orderCompleted(customer)
 signal finished_displaying()
 
 func _ready() -> void:
@@ -43,14 +46,16 @@ func _ready() -> void:
 	
 func interact():
 	if not orderShown:
-		display_text(text)
-		print("displaying order text")
 		orderShown = true
-		#$Label3D.visible = true
-	elif not orderWasTaken:
-		Colors.release_color(color)
 		orderWasTaken = true
 		orderTaken.emit(self)
+		display_text(text)
+		_hide_dialogue_after_delay()
+	else:
+		Colors.release_color(color)
+		orderWasCompleted = true
+		orderCompleted.emit(self)
+		print("orderCompleted")
 
 func walkTo(pos: Vector3):
 	targetPos = pos
@@ -77,6 +82,7 @@ func _physics_process(delta: float) -> void:
 # -------------- Dialogue stuff ---------------------
 
 func display_text(text_to_display: String):
+	is_talking = true
 	letter_display_timer_2.stop()
 
 	text = text_to_display
@@ -94,7 +100,6 @@ func display_text(text_to_display: String):
 func _display_letter():
 	if letter_index >= text.length():
 		finished_displaying.emit()
-		_hide_dialogue_after_delay()
 		return
 
 	var current_letter = text[letter_index]
@@ -103,7 +108,6 @@ func _display_letter():
 
 	if letter_index >= text.length():
 		finished_displaying.emit()
-		_hide_dialogue_after_delay()
 		return
 
 	match current_letter:
@@ -118,6 +122,7 @@ func _display_letter():
 func _hide_dialogue_after_delay():
 	await get_tree().create_timer(5.0, false).timeout
 	label.visible = false
+	is_talking = false
 
 
 func _on_letter_display_timer_2_timeout() -> void:

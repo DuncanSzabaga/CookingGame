@@ -4,7 +4,7 @@ var plainBurgerText: Array[String] = [
 	"I want a plain burger please!",
 	"Can I have a plain burger? No toppings!",
 	"Give me a plain burger.",
-	"Could I please get a plain burger? That's right, no toppings!"
+	"Could I please get a plain burger?"
 ]
 
 var CheeseburgerText: Array[String] = [
@@ -17,7 +17,7 @@ var CheeseburgerText: Array[String] = [
 var RegularBurgerText: Array[String] = [
 	"Can I get a burger with lettuce and cheese?",
 	"I want cheese and lettuce on my burger!",
-	"Give me a burger. What toppings? Lettuce and cheese.",
+	"Give me a burger. With cheese and lettuce.",
 	"May I please get a cheeseburger with lettuce?"
 ]
 

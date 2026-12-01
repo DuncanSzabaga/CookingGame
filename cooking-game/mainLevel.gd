@@ -29,12 +29,18 @@ func spawnCustomer():
 	add_child(customer)
 	customer.global_position = spawnPoint.global_position
 	customer.orderTaken.connect(orderTaken)
+	customer.orderCompleted.connect(orderCompleted)
 	customer.walkTo(windowPoint.global_position)
 
 func orderTaken(customer):
 	print("order taken")
 	activeOrders.append(customer)
+	await get_tree().create_timer(5.0, false).timeout
 	customer.walkTo(waitingArea.global_position)
 	print("curent orders: ", activeOrders.size())
 	for c in activeOrders:
 		print(c.menuItem["name"], ": ", c.order)
+		
+func orderCompleted(customer):
+	print("order completed")
+	customer.walkTo(finishedPoint.global_position)

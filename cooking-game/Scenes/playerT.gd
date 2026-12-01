@@ -113,12 +113,14 @@ func _physics_process(delta: float) -> void:
 		heldObject.global_position = holdPosition.global_position
 
 	var lookingAt = raycast.get_collider()
-	if lookingAt is Customer and not lookingAt.orderWasTaken:
+	if lookingAt is Customer and !lookingAt.is_talking:
+		if not lookingAt.orderWasTaken:
+			# order has not been taken yet
+			interactPrompt.text = "[E] to take order"
+		elif not lookingAt.orderWasCompleted:
+			# order taken, but not completed
+			interactPrompt.text = "[E] to give order"
 		interactPrompt.visible = true
-		if lookingAt.orderShown:
-			interactPrompt.text = "[E] to confirm order"
-		else:
-			interactPrompt.text = "[E] to interact"
 	else:
 		interactPrompt.visible = false
 
