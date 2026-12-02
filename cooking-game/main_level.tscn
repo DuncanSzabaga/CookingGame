@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bkx626tkbf5t0" path="res://Scenes/playerTest.tscn" id="2_05as6"]
 [ext_resource type="PackedScene" uid="uid://bi1uxhvjm422v" path="res://Scenes/customer.tscn" id="3_5ymk8"]
 [ext_resource type="AudioStream" uid="uid://b3dhjph0a84q6" path="res://Assets/sounds/music/burger-level.mp3" id="5_5ymk8"]
+[ext_resource type="PackedScene" uid="uid://drhmchjye5m68" path="res://pause_menu.tscn" id="6_4mnpp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_05as6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -110,3 +111,9 @@ theme_override_font_sizes/font_size = 40
 stream = ExtResource("5_5ymk8")
 volume_db = -26.456
 autoplay = true
+
+[node name="pauseLayer" type="CanvasLayer" parent="." unique_id=1500299417]
+layer = 10
+
+[node name="pauseMenu" parent="pauseLayer" unique_id=933542573 instance=ExtResource("6_4mnpp")]
+visible = false
