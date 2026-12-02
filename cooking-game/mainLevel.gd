@@ -9,7 +9,17 @@ extends Node3D
 @onready var dayClock = $clockCanvas/dayClock
 @onready var scoreLabel = $clockCanvas/scoreLabel
 
+var customersAtWindow1 = 0
+var customersAtWindow2 = 0
+
+var window1Line: Array[Customer] = []
+var window2Line: Array[Customer] = []
+
+# Each customer stands 2 units farther from the other.
+var posAdj: Vector3 = Vector3(0, 0, -1.5)
+
 var activeOrders = []
+
 func _ready() -> void:
 	waitTime.timeout.connect(spawnCustomer)
 	dayTimer.timeout.connect(endDay) 
@@ -27,22 +37,51 @@ func endDay():
 	waitTime.stop()
 	
 func spawnCustomer():
+	print("spawing customer")
 	var customer = customer_scene.instantiate()
 	add_child(customer)
 	customer.global_position = spawnPoint.global_position
 	customer.orderTaken.connect(orderTaken)
 	customer.orderCompleted.connect(orderCompleted)
-	customer.walkTo(windowPoint.global_position)
+
+	window1Line.append(customer)
+	update_lines()
 
 func orderTaken(customer):
 	print("order taken")
 	activeOrders.append(customer)
 	await get_tree().create_timer(5.0, false).timeout
-	customer.walkTo(waitingArea.global_position)
+
+	# Move customer from ordering line to waiting line
+	if window1Line.has(customer):
+		window1Line.erase(customer)
+		window2Line.append(customer)
+		update_lines()
+
 	print("curent orders: ", activeOrders.size())
 	for c in activeOrders:
 		print(c.menuItem["name"], ": ", c.order)
 		
 func orderCompleted(customer):
 	print("order completed")
+	window1Line.erase(customer)
+	window2Line.erase(customer)
 	customer.walkTo(finishedPoint.global_position)
+	update_lines()
+
+func update_lines():
+	customersAtWindow1 = window1Line.size()
+	customersAtWindow2 = window2Line.size()
+	for customer in window1Line:
+		walk(customer)
+	for customer in window2Line:
+		walk(customer)
+
+func walk(customer):
+	var line_index = window1Line.find(customer)
+	if line_index != -1:
+		customer.walkTo(windowPoint.global_position + posAdj * line_index)
+		return
+	line_index = window2Line.find(customer)
+	if line_index != -1:
+		customer.walkTo(waitingArea.global_position + posAdj * line_index)
