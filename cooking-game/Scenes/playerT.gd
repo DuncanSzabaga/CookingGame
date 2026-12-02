@@ -30,15 +30,25 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("left_click"):
 		if heldObject:
+			if raycast.get_collider():
+				var target = raycast.get_collider()
+				if target.is_in_group("Trash"):
+					heldObject.queue_free()
+					heldObject = null
+					return
+
 			heldObject.freeze = false
 			if raycast.get_collider():
 				var meal_target = raycast.get_collider()
 				if not meal_target is Meal and not meal_target.get_parent() is Meal:
+					# placing food off of the plate
 					heldObject.collision_mask = 1
 					heldObject = null
 					return
 				if meal_target is Food:
+					# placing food on plate and on top of existing food
 					meal_target = meal_target.get_parent()
+					print("meal_target is Food")
 				meal_target.add_food_to_array(heldObject)
 				print(meal_target.food_array)
 			heldObject.collision_mask = 1
