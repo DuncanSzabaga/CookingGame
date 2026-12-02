@@ -1,8 +1,9 @@
 [gd_resource type="BoxMesh" format=3 uid="uid://kh60ph86jr64"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r00ft"]
-albedo_color = Color(0.6460293, 0.6460289, 0.646029, 1)
+albedo_color = Color(0.64705884, 0.64705884, 0.64705884, 1)
+metallic = 1.0
 
 [resource]
 material = SubResource("StandardMaterial3D_r00ft")
-size = Vector3(2.7, 1.55, 1.3)
+size = Vector3(3.4760864, 1.55, 1.3)
