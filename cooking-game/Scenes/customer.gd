@@ -45,17 +45,20 @@ func _ready() -> void:
 	text = OrderTexts.get_order_text(menuItem["name"])
 	
 func interact():
-	if not orderShown:
-		orderShown = true
-		orderWasTaken = true
-		orderTaken.emit(self)
-		display_text(text)
-		_hide_dialogue_after_delay()
-	else:
-		Colors.release_color(color)
-		orderWasCompleted = true
-		orderCompleted.emit(self)
-		print("orderCompleted")
+	if not hasTarget:
+		if not orderShown:
+			orderShown = true
+			orderWasTaken = true
+			orderTaken.emit(self)
+			display_text(text)
+			_hide_dialogue_after_delay()
+		elif get_tree().current_scene.get_node_or_null("Meal") != null:
+			Colors.release_color(color)
+			orderWasCompleted = true
+			orderCompleted.emit(self)
+			get_tree().current_scene.get_node_or_null("Meal").grade(order)
+			get_tree().current_scene.get_node_or_null("Meal").queue_free()
+			print("orderCompleted")
 
 func walkTo(pos: Vector3):
 	targetPos = pos

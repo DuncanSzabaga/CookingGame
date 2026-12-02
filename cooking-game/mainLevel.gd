@@ -7,6 +7,7 @@ extends Node3D
 @onready var waitingArea = $customerWaitingArea
 @onready var dayTimer = $dayTimer
 @onready var dayClock = $clockCanvas/dayClock
+@onready var scoreLabel = $clockCanvas/scoreLabel
 
 var activeOrders = []
 func _ready() -> void:
@@ -20,6 +21,7 @@ func _process(_delta: float) -> void:
 	var minutes = secondsLeft / 60
 	var seconds = secondsLeft % 60
 	dayClock.text = "Time left: " + str(minutes) + ":" + str(seconds)
+	scoreLabel.text = "Score: " + str(DayScore.current_day_score) + "/" + str (DayScore.day_perfect_score)
 	
 func endDay():
 	waitTime.stop()

@@ -20,6 +20,7 @@ config/icon="res://icon.svg"
 Colors="*uid://bbdiinwh386y6"
 DialogueManager="*uid://byknrju77w4cu"
 OrderTexts="*uid://c6yd7424mqhu0"
+DayScore="*uid://cknqhatp8bas6"
 
 [display]
 

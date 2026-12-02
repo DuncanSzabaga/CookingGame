@@ -31,7 +31,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_cooking:
 		cooking_timer += delta
-		if cooking_timer >= 3:
+		if cooking_timer >= 10:
 			cooking_timer = 0.0
 			if food_type >= 1 and food_type < 4:
 				food_type += 1

@@ -83,7 +83,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event.is_action_pressed("interact"):
 		var lookingAt = raycast.get_collider()
-		if lookingAt is Customer and not lookingAt.orderWasTaken:
+		if lookingAt is Customer and (not lookingAt.orderWasTaken or not lookingAt.orderWasCompleted):
 			lookingAt.interact()
 
 
@@ -113,7 +113,7 @@ func _physics_process(delta: float) -> void:
 		heldObject.global_position = holdPosition.global_position
 
 	var lookingAt = raycast.get_collider()
-	if lookingAt is Customer and !lookingAt.is_talking:
+	if lookingAt is Customer and not lookingAt.is_talking and not lookingAt.hasTarget:
 		if not lookingAt.orderWasTaken:
 			# order has not been taken yet
 			interactPrompt.text = "[E] to take order"

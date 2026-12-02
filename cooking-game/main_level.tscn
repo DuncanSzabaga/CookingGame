@@ -94,6 +94,18 @@ grow_horizontal = 0
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 40
 
+[node name="scoreLabel" type="Label" parent="clockCanvas" unique_id=1417429678]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -20.0
+offset_top = 60.0
+offset_right = -15.0
+offset_bottom = 173.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1718097741]
 stream = ExtResource("5_5ymk8")
 volume_db = -26.456

@@ -48,8 +48,10 @@ func grade(order: Array):
 		if food_array[food_array.size()-1] != 0:
 			score -= 10
 			
-	if not food_array.has(1): #If the meal has no patty
+	if not food_array.has(5): #If the meal has no patty
 		score = 0
 	
 	score = ceil(((max(0, score)) / perfect_score) * 100)
-	print(score)
+	DayScore.current_day_score += score
+	DayScore.day_perfect_score += perfect_score
+	DayScore.total_score += score
