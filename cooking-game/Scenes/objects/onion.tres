@@ -1,0 +1,13 @@
+[gd_resource type="TorusMesh" format=3 uid="uid://ctgvh5yqxrjj8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj58m"]
+albedo_color = Color(0.49130476, 0.23888174, 0.4306844, 1)
+clearcoat_enabled = true
+clearcoat = 0.55
+clearcoat_roughness = 0.68
+
+[resource]
+material = SubResource("StandardMaterial3D_mj58m")
+inner_radius = 0.174
+outer_radius = 0.272
+ring_segments = 3

@@ -5,8 +5,23 @@ var food_array = []
 
 const menuList = [
 	{"name": "Plain Burger", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.BUN]},
+	{"name": "Burger with lettuce", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.BUN]},
+	{"name": "Burger with tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
+	{"name": "Burger with onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Burger with lettuce and tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
+	{"name": "Burger with lettuce and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Burger with tomato and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Burger with lettuce, tomato, and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
 	{"name": "Cheeseburger", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.BUN]},
-	{"name": "Regular burger", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.BUN]},
+	{"name": "Cheeseburger with lettuce", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.BUN]},
+	{"name": "Cheeseburger with tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
+	{"name": "Cheeseburger with onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Cheeseburger with lettuce and tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
+	{"name": "Cheeseburger with lettuce and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Cheeseburger with tomato and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Cheeseburger with lettuce, tomato, and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Patty only", "order": [Food.FOOD_TYPES.COOKED_PATTY]},
+	{"name": "Salad", "order": [Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO]}
 ]
 
 func add_food_to_array(food_item):

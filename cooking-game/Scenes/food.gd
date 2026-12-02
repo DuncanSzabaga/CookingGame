@@ -8,18 +8,22 @@ enum FOOD_TYPES {
 	COOKED_PATTY,
 	BURNT_PATTY,
 	CHEESE,
-	LETTUCE
+	LETTUCE,
+	TOMATO,
+	ONION
 }
 
 @export var food_type: FOOD_TYPES = FOOD_TYPES.BUN
 
 var food_mesh_array = [
-	preload("uid://c8oyh7bs28q8f"),
+	preload("res://Assets/ingredients/bottom_bun.tres"),
 	preload("uid://baxltgrrkusby"),
 	preload("uid://rdgc3veay0mb"),
 	preload("uid://ctxkdojvek4db"),
 	preload("uid://cggjjgtbevsu6"),
-	preload("uid://c4yjrg0ktirfu")
+	preload("uid://c4yjrg0ktirfu"),
+	preload("res://Assets/ingredients/onion.tres"),
+	preload("res://Assets/ingredients/lettuce.tres")
 ]
 
 var cooking_timer = 0.0
@@ -33,7 +37,7 @@ func _process(delta: float) -> void:
 		cooking_timer += delta
 		if cooking_timer >= 10:
 			cooking_timer = 0.0
-			if food_type >= 1 and food_type < 4:
+			if food_type >= 1 and food_type < 4: # patty types
 				food_type += 1
 				update_food()
 			else:
