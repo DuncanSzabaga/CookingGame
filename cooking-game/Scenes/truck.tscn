@@ -98,6 +98,7 @@ food_type = 1
 
 [node name="Box3" parent="." unique_id=1844983209 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0216246, 1.7359104, 0.76159495)
+food_type = 6
 
 [node name="Box4" parent="." unique_id=1997075685 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0216246, 1.7328391, -0.73840505)
@@ -105,9 +106,11 @@ food_type = 5
 
 [node name="Box5" parent="." unique_id=1445801856 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0318522, 0.671749, -0.7460125)
+food_type = 7
 
 [node name="Box6" parent="." unique_id=1454771529 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.021675, 0.66571605, 0.8070346)
+food_type = 8
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=160361454]
 

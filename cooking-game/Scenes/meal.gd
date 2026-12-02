@@ -68,5 +68,5 @@ func grade(order: Array):
 	
 	score = ceil(((max(0, score)) / perfect_score) * 100)
 	DayScore.current_day_score += score
-	DayScore.day_perfect_score += perfect_score
+	DayScore.day_perfect_score += 100
 	DayScore.total_score += score
