@@ -9,8 +9,8 @@ enum FOOD_TYPES {
 	BURNT_PATTY,
 	CHEESE,
 	LETTUCE,
-	TOMATO,
-	ONION
+	ONION,
+	TOMATO
 }
 
 @export var food_type: FOOD_TYPES = FOOD_TYPES.BUN
@@ -22,8 +22,9 @@ var food_mesh_array = [
 	preload("uid://ctxkdojvek4db"),
 	preload("uid://cggjjgtbevsu6"),
 	preload("uid://c4yjrg0ktirfu"),
+	preload("res://Assets/ingredients/lettuce.tres"),
 	preload("res://Assets/ingredients/onion.tres"),
-	preload("res://Assets/ingredients/lettuce.tres")
+	preload("uid://c5oye16nsxllj")
 ]
 
 var cooking_timer = 0.0
