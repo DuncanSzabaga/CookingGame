@@ -2,9 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://bmaecic4ektqe" path="res://Scenes/objects/grill.tscn" id="1_0a3wb"]
 [ext_resource type="PackedScene" uid="uid://cjcayhs1473m2" path="res://Scenes/objects/box.tscn" id="1_ncoh0"]
+[ext_resource type="CylinderMesh" uid="uid://c8oyh7bs28q8f" path="res://Assets/ingredients/bottom_bun.tres" id="2_a7upu"]
 [ext_resource type="Texture2D" uid="uid://b1cl5jr64h47f" path="res://Assets/grass.jpg" id="2_sc7ly"]
+[ext_resource type="CylinderMesh" uid="uid://baxltgrrkusby" path="res://Assets/ingredients/raw_patty.tres" id="3_628k5"]
 [ext_resource type="PackedScene" uid="uid://b2xooic8nil0t" path="res://Scenes/objects/plates.tscn" id="3_gyc6o"]
+[ext_resource type="BoxMesh" uid="uid://c4yjrg0ktirfu" path="res://Assets/ingredients/cheese.tres" id="4_k82g5"]
 [ext_resource type="PackedScene" uid="uid://pl0y5g8shbkj" path="res://Scenes/trash_can.tscn" id="4_v14t0"]
+[ext_resource type="TubeTrailMesh" uid="uid://fbtlrl706107" path="res://Assets/ingredients/lettuce.tres" id="5_25qpj"]
+[ext_resource type="TorusMesh" uid="uid://c0e0l5rtyia5n" path="res://Assets/ingredients/onion.tres" id="6_25qpj"]
+[ext_resource type="CylinderMesh" uid="uid://c5oye16nsxllj" path="res://Assets/ingredients/tomato.tres" id="7_vdt7f"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7nkkn"]
 
@@ -93,30 +99,75 @@ material = SubResource("StandardMaterial3D_mj58m")
 bottom_radius = 0.3
 height = 0.42175293
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jolu"]
+albedo_color = Color(0.39688927, 0.39688927, 0.39688924, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8jolu"]
+material = SubResource("StandardMaterial3D_8jolu")
+size = Vector3(0.11816406, 3.0557861, 0.14172363)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vdt7f"]
+albedo_color = Color(0.585062, 0.585062, 0.5850621, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_xo5bu"]
+material = SubResource("StandardMaterial3D_vdt7f")
+
 [node name="Truck" type="Node3D" unique_id=1179344976]
 
 [node name="Box" parent="." unique_id=1602549412 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0216246, 2.8, -0.73840505)
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Box" unique_id=6997151]
+transform = Transform3D(-0.025381744, -0.99967784, 0, 0.99967784, -0.025381744, 0, 0, 0, 1, -0.43647385, 0.23335242, 0)
+mesh = ExtResource("2_a7upu")
+
 [node name="Box2" parent="." unique_id=1133977426 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0216246, 2.8, 0.76159495)
 food_type = 1
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Box2" unique_id=369663208]
+transform = Transform3D(-0.045585968, -0.99896044, 0, 0.99896044, -0.045585968, 0, 0, 0, 1, -0.42884064, 0.2736683, 0)
+mesh = ExtResource("3_628k5")
 
 [node name="Box3" parent="." unique_id=1844983209 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0216246, 1.7359104, 0.76159495)
 food_type = 6
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Box3" unique_id=1980393596]
+transform = Transform3D(-0.073251665, -0.9973135, 0, 0.9973135, -0.073251665, 0, 0, 0, 1, -0.45729208, 0.30408978, -1.4920261)
+mesh = ExtResource("4_k82g5")
+
 [node name="Box4" parent="." unique_id=1997075685 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0216246, 1.7328391, -0.73840505)
 food_type = 5
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Box4" unique_id=611340495]
+transform = Transform3D(-0.02176787, -0.999763, 0, 0.999763, -0.02176787, 0, 0, 0, 1, -0.46286726, 0.34582615, 1.5070654)
+mesh = ExtResource("5_25qpj")
 
 [node name="Box5" parent="." unique_id=1445801856 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.0318522, 0.671749, -0.7460125)
 food_type = 7
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Box5" unique_id=37247436]
+transform = Transform3D(-0.27381003, -0.9617839, 0, 0.9617839, -0.27381003, 0, 0, 0, 1, -0.4384098, 0.48358154, -0.09634298)
+mesh = ExtResource("6_25qpj")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Box5" unique_id=1072478487]
+transform = Transform3D(-0.019701578, -0.99980605, 0, 0.99980605, -0.019701578, 0, 0, 0, 1, -0.34757948, 0.48358154, 0.12851769)
+mesh = ExtResource("6_25qpj")
+
 [node name="Box6" parent="." unique_id=1454771529 instance=ExtResource("1_ncoh0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.021675, 0.66571605, 0.8070346)
 food_type = 8
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Box6" unique_id=1562272970]
+transform = Transform3D(-0.085850656, -0.996308, 0, 0.996308, -0.085850656, 0, 0, 0, 1, -0.46447086, 0.51537704, 0.11135578)
+mesh = ExtResource("7_vdt7f")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Box6" unique_id=1764129863]
+transform = Transform3D(0.07052388, -0.9975101, 0, 0.9975101, 0.07052388, 0, 0, 0, 1, -0.39333057, 0.51537704, -0.17197514)
+mesh = ExtResource("7_vdt7f")
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=160361454]
 
@@ -257,3 +308,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.416, 1.025, -2.391)
 
 [node name="TrashCan" parent="." unique_id=1485949646 instance=ExtResource("4_v14t0")]
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -3.5280337, 0.5877695, -1.3529298)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2041471384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0044394, 1.4188873, 1.248792)
+mesh = SubResource("BoxMesh_8jolu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=941932294]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0044394, 1.4188873, -0.6400162)
+mesh = SubResource("BoxMesh_8jolu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=2029530700]
+transform = Transform3D(1, 0, 0, 0, -2.8849517e-08, -1, 0, 0.66, -4.371139e-08, -4.0044394, 2.9041977, 0.30152643)
+mesh = SubResource("BoxMesh_8jolu")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=882879646]
+transform = Transform3D(1, 0, 0, 0, -4.5896957e-09, -1, 0, 0.105, -4.371139e-08, -4.0044394, 1.3734465, -0.27085733)
+mesh = SubResource("BoxMesh_8jolu")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=637380153]
+transform = Transform3D(-7.496503e-08, 1, 0, -1.715, -4.371139e-08, 0, 0, 0, 1, -3.9596586, 1.1882687, 0.27656865)
+mesh = SubResource("PlaneMesh_xo5bu")
