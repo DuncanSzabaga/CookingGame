@@ -85,8 +85,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target = raycast.get_collider()
 		if target:
 			if target is Food:
+				print("target is food")
 				target = target.get_parent()
 			if target is Meal:
+				print("target is meal")
 				# grade bun.patty,bun
 				var test_order = [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.BUN]
 				target.grade(test_order)

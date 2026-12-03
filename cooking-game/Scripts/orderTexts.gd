@@ -161,7 +161,7 @@ func get_order_text(orderName: String) -> String:
 			return CheeseburgerWithTomatoAndOnionText[index]
 		"Cheeseburger with lettuce, tomato, and onion":
 			return CheeseburgerWithLettuceTomatoAndOnionText[index]
-		"Patty Only":
+		"Patty only":
 			return PattyOnlyText[index]
 		"Salad":
 			return SaladText[index]
