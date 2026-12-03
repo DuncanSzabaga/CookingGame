@@ -74,19 +74,21 @@ func grade(order: Array):
 		else:
 			# check if bun is first and last
 			if food_array[0] != 0:
-				print("missing bottom bun, -5. Score is ", score)
-				score -= 5
+				print("missing bottom bun, -3. Score is ", score)
+				score -= 3
 			if food_array[food_array.size()-1] != 0:
-				score -= 5
-				print("missing top bun, -5. Score is ", score)
+				score -= 3
+				print("missing top bun, -3. Score is ", score)
 				
 		if not food_array.has(3) and order != [Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO]: 
 			# check if the meal has no patty, except salads
-			print("patty missing, -10. Score is ", score)
-			score -= 10
+			print("patty missing, -5. Score is ", score)
+			score -= 5
 		print("perfect score was ", perfect_score)
 		print("you scored ", score)
 		score = ceil(((max(0, score)) / perfect_score) * 100)
 		DayScore.current_day_score += score
 		DayScore.day_perfect_score += 100
 		DayScore.total_score += score
+		print("current day score ", DayScore.current_day_score)
+		print("total score ", DayScore.total_score)

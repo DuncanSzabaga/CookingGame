@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1fqbhvyr6qxt"
-path="res://.godot/imported/pause-menu.png-83fbdd6810f282a6cf45fc7f44c39c0c.ctex"
+uid="uid://dqcwqium2ggyo"
+path="res://.godot/imported/lose-screen-ftf.png-892f8e0ec74d870cc0c881b6476d5905.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/pause-menu.png"
-dest_files=["res://.godot/imported/pause-menu.png-83fbdd6810f282a6cf45fc7f44c39c0c.ctex"]
+source_file="res://Assets/screens/lose-screen-ftf.png"
+dest_files=["res://.godot/imported/lose-screen-ftf.png-892f8e0ec74d870cc0c881b6476d5905.ctex"]
 
 [params]
 

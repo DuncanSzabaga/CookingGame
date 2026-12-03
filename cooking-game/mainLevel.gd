@@ -1,13 +1,15 @@
 extends Node3D
 @export var customer_scene: PackedScene
 @onready var spawnPoint = $spawnPoint
-@onready var waitTime = $waitTime
+@onready var waitTime: Timer = $waitTime
 @onready var windowPoint = $customerWindowPoint
 @onready var finishedPoint = $customerFinishedPoint
 @onready var waitingArea = $customerWaitingArea
 @onready var dayTimer = $dayTimer
 @onready var dayClock = $clockCanvas/dayClock
 @onready var scoreLabel = $clockCanvas/scoreLabel
+
+signal dayOver
 
 var customersAtWindow1 = 0
 var customersAtWindow2 = 0
@@ -20,7 +22,11 @@ var posAdj: Vector3 = Vector3(0, 0, -1.5)
 
 var activeOrders = []
 
+var customerCount = 0
+
 func _ready() -> void:
+	print("current day: ", DayScore.current_day)
+	print("customer count: ", DayScore.num_customers)
 	waitTime.timeout.connect(spawnCustomer)
 	dayTimer.timeout.connect(endDay) 
 	spawnCustomer() 
@@ -32,20 +38,31 @@ func _process(_delta: float) -> void:
 	var seconds = secondsLeft % 60
 	dayClock.text = "Time left: " + str(minutes) + ":" + str(seconds)
 	scoreLabel.text = "Score: " + str(DayScore.current_day_score) + "/" + str (DayScore.day_perfect_score)
+	if customerCount >= DayScore.num_customers and customersAtWindow1 == 0 and customersAtWindow2 == 0:
+		await get_tree().create_timer(5.0, false).timeout
+		endDay()
 	
 func endDay():
 	waitTime.stop()
+	dayOver.emit()
+	get_tree().change_scene_to_file("res://Scenes/level_complete_screen.tscn")
 	
 func spawnCustomer():
-	print("spawing customer")
-	var customer = customer_scene.instantiate()
-	add_child(customer)
-	customer.global_position = spawnPoint.global_position
-	customer.orderTaken.connect(orderTaken)
-	customer.orderCompleted.connect(orderCompleted)
+	if customerCount < DayScore.num_customers:
+		customerCount += 1
+		print("spawing customer")
+		var customer = customer_scene.instantiate()
+		add_child(customer)
+		customer.global_position = spawnPoint.global_position
+		customer.orderTaken.connect(orderTaken)
+		customer.orderCompleted.connect(orderCompleted)
 
-	window1Line.append(customer)
-	update_lines()
+		window1Line.append(customer)
+		update_lines()
+		print("current customer count: ", customerCount)
+		print("customer limit: ", DayScore.num_customers)
+		print("customers at window 1: ", customersAtWindow1)
+		print("customers at window 2: ", customersAtWindow2)
 
 func orderTaken(customer):
 	print("order taken")

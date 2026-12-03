@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://drhmchjye5m68"]
 
 [ext_resource type="Script" uid="uid://6hm7w82bldhn" path="res://pause_menu.gd" id="1_nwcfo"]
-[ext_resource type="Texture2D" uid="uid://1fqbhvyr6qxt" path="res://Assets/pause-menu.png" id="2_nwcfo"]
-[ext_resource type="Theme" uid="uid://oo4nv17aoqyx" path="res://Assets/button_theme.tres" id="3_05uyy"]
+[ext_resource type="Texture2D" uid="uid://1fqbhvyr6qxt" path="res://Assets/screens/pause-menu.png" id="2_nwcfo"]
+[ext_resource type="Theme" uid="uid://i5jt4lq46il2" path="res://Assets/themes/alt_button_theme.tres" id="3_05uyy"]
 
 [node name="pauseMenu" type="Control" unique_id=933542573]
 layout_mode = 3

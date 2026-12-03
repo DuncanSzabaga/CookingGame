@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bmaecic4ektqe" path="res://Scenes/objects/grill.tscn" id="1_0a3wb"]
 [ext_resource type="PackedScene" uid="uid://cjcayhs1473m2" path="res://Scenes/objects/box.tscn" id="1_ncoh0"]
 [ext_resource type="CylinderMesh" uid="uid://c8oyh7bs28q8f" path="res://Assets/ingredients/bottom_bun.tres" id="2_a7upu"]
-[ext_resource type="Texture2D" uid="uid://b1cl5jr64h47f" path="res://Assets/grass.jpg" id="2_sc7ly"]
+[ext_resource type="Texture2D" uid="uid://b1cl5jr64h47f" path="res://Assets/screens/grass.jpg" id="2_sc7ly"]
 [ext_resource type="CylinderMesh" uid="uid://baxltgrrkusby" path="res://Assets/ingredients/raw_patty.tres" id="3_628k5"]
 [ext_resource type="PackedScene" uid="uid://b2xooic8nil0t" path="res://Scenes/objects/plates.tscn" id="3_gyc6o"]
 [ext_resource type="BoxMesh" uid="uid://c4yjrg0ktirfu" path="res://Assets/ingredients/cheese.tres" id="4_k82g5"]
@@ -100,7 +100,6 @@ bottom_radius = 0.3
 height = 0.42175293
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jolu"]
-albedo_color = Color(0.39688927, 0.39688927, 0.39688924, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_8jolu"]
 material = SubResource("StandardMaterial3D_8jolu")

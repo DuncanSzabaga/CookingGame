@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://fmxtrplp5sp0"]
 
 [ext_resource type="Script" uid="uid://fn6hxfln7c4x" path="res://Scenes/main_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/foodTruckFrenzy.png" id="2_bg"]
-[ext_resource type="Theme" uid="uid://oo4nv17aoqyx" path="res://Assets/button_theme.tres" id="3_8saeu"]
+[ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/screens/foodTruckFrenzy.png" id="2_bg"]
+[ext_resource type="Theme" uid="uid://oo4nv17aoqyx" path="res://Assets/themes/button_theme.tres" id="3_8saeu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj58m"]
 corner_radius_top_left = 539

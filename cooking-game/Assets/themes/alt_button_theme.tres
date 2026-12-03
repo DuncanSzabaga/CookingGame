@@ -1,0 +1,52 @@
+[gd_resource type="Theme" format=3 uid="uid://i5jt4lq46il2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vox2s"]
+bg_color = Color(0.81960785, 0, 0, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.500741, 1.4078245e-06, 1.4439226e-07, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_628k5"]
+bg_color = Color(1, 0.49411765, 0.30588236, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.81960785, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7upu"]
+bg_color = Color(1, 0.49411765, 0.30588236, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.81960785, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_top = 4.0
+expand_margin_bottom = 4.0
+
+[resource]
+Button/colors/font_color = Color(0.5887253, 0, 0.106188126, 1)
+Button/colors/font_hover_color = Color(0, 0.3372549, 0.32941177, 1)
+Button/colors/font_pressed_color = Color(0.5882353, 0, 0.105882354, 1)
+Button/font_sizes/font_size = 60
+Button/styles/hover = SubResource("StyleBoxFlat_vox2s")
+Button/styles/normal = SubResource("StyleBoxFlat_628k5")
+Button/styles/pressed = SubResource("StyleBoxFlat_a7upu")
