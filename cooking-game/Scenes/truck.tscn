@@ -2,12 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://bmaecic4ektqe" path="res://Scenes/objects/grill.tscn" id="1_0a3wb"]
 [ext_resource type="PackedScene" uid="uid://cjcayhs1473m2" path="res://Scenes/objects/box.tscn" id="1_ncoh0"]
+[ext_resource type="Texture2D" uid="uid://b1cl5jr64h47f" path="res://Assets/grass.jpg" id="2_sc7ly"]
 [ext_resource type="PackedScene" uid="uid://b2xooic8nil0t" path="res://Scenes/objects/plates.tscn" id="3_gyc6o"]
 [ext_resource type="PackedScene" uid="uid://pl0y5g8shbkj" path="res://Scenes/trash_can.tscn" id="4_v14t0"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7nkkn"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sfrk"]
+albedo_color = Color(0, 0.05510901, 0.14253378, 1)
+albedo_texture = ExtResource("2_sc7ly")
+
 [sub_resource type="QuadMesh" id="QuadMesh_7nkkn"]
+material = SubResource("StandardMaterial3D_7sfrk")
 size = Vector2(8, 6)
 orientation = 1
 
@@ -65,7 +71,7 @@ material = SubResource("StandardMaterial3D_gyc6o")
 size = Vector3(1, 1, 1.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_fhitt"]
-size = Vector3(7.8337708, 0.99731445, 2.0208282)
+size = Vector3(7.8337708, 0.9577637, 1.7537332)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sc7ly"]
 albedo_color = Color(0.69965345, 0.6996535, 0.6996533, 1)
@@ -209,7 +215,7 @@ transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2.4)
 mesh = SubResource("BoxMesh_jer5r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="BackCounter" unique_id=1180104661]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4977783, 2.3270504)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5081543, 2.6902633)
 shape = SubResource("BoxShape3D_fhitt")
 
 [node name="FrontCounter" type="StaticBody3D" parent="." unique_id=1926688335]
@@ -220,7 +226,7 @@ transform = Transform3D(8, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 2.6)
 mesh = SubResource("BoxMesh_jer5r")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FrontCounter" unique_id=1013020282]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043502808, 0.53867185, 2.170178)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.043502808, 0.5085205, 2.3139272)
 shape = SubResource("BoxShape3D_fhitt")
 
 [node name="OutsideCounter" type="StaticBody3D" parent="." unique_id=861165117]

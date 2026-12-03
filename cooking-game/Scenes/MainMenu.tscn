@@ -2,27 +2,13 @@
 
 [ext_resource type="Script" uid="uid://fn6hxfln7c4x" path="res://Scenes/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/foodTruckFrenzy.png" id="2_bg"]
+[ext_resource type="Theme" uid="uid://oo4nv17aoqyx" path="res://Assets/button_theme.tres" id="3_8saeu"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tt5f1"]
-bg_color = Color(0, 0, 0, 0.8392157)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj58m"]
+corner_radius_top_left = 539
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_853f1"]
-bg_color = Color(0, 0, 0, 0.8392157)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8saeu"]
-bg_color = Color(0, 0, 0, 0.8392157)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[sub_resource type="Theme" id="Theme_xo5bu"]
+Button/styles/normal = SubResource("StyleBoxFlat_mj58m")
 
 [node name="MainMenu" type="Control" unique_id=933542573]
 layout_mode = 3
@@ -44,6 +30,18 @@ texture = ExtResource("2_bg")
 expand_mode = 1
 stretch_mode = 6
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1644672380]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.358
+anchor_bottom = 0.347
+offset_left = 582.0
+offset_top = 290.0
+offset_right = 665.63995
+offset_bottom = 418.24
+theme = SubResource("Theme_xo5bu")
+color = Color(0, 0, 0, 1)
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1402736519]
 layout_mode = 1
 anchors_preset = 8
@@ -51,34 +49,29 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -90.0
-offset_right = 150.0
-offset_bottom = 90.0
+offset_left = -294.0
+offset_top = -193.5
+offset_right = 301.0
+offset_bottom = 193.5
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme = ExtResource("3_8saeu")
+theme_override_constants/separation = 69
 
 [node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=1874520963]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_tt5f1")
 text = "Play"
 
 [node name="ControlButton" type="Button" parent="VBoxContainer" unique_id=1256652424]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_853f1")
 text = "Controls
 "
 
 [node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=627194855]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_8saeu")
 text = "Quit"
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]

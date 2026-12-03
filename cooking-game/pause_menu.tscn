@@ -1,17 +1,8 @@
 [gd_scene format=3 uid="uid://drhmchjye5m68"]
 
 [ext_resource type="Script" uid="uid://6hm7w82bldhn" path="res://pause_menu.gd" id="1_nwcfo"]
-[ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/foodTruckFrenzy.png" id="2_05uyy"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8c2f"]
-bg_color = Color(0.0003690046, 0.045695875, 0.045695875, 0.9098039)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
-bg_color = Color(0.004019165, 0.004019165, 0.004019165, 0.8392157)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
+[ext_resource type="Texture2D" uid="uid://1fqbhvyr6qxt" path="res://Assets/pause-menu.png" id="2_nwcfo"]
+[ext_resource type="Theme" uid="uid://oo4nv17aoqyx" path="res://Assets/button_theme.tres" id="3_05uyy"]
 
 [node name="pauseMenu" type="Control" unique_id=933542573]
 layout_mode = 3
@@ -29,24 +20,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_05uyy")
+texture = ExtResource("2_nwcfo")
 expand_mode = 1
 stretch_mode = 6
-
-[node name="Panel" type="Panel" parent="." unique_id=1196650706]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -600.0
-offset_top = -500.0
-offset_right = 600.0
-offset_bottom = 500.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_e8c2f")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1402736519]
 layout_mode = 1
@@ -55,26 +31,24 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -150.0
-offset_top = -90.0
-offset_right = 150.0
-offset_bottom = 90.0
+offset_left = -346.0
+offset_top = -49.0
+offset_right = 368.0
+offset_bottom = 222.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 20
+theme = ExtResource("3_05uyy")
+theme_override_constants/separation = 74
 
 [node name="Resume" type="Button" parent="VBoxContainer" unique_id=1530117517]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+theme = ExtResource("3_05uyy")
 text = "Resume"
 
 [node name="MainMenu" type="Button" parent="VBoxContainer" unique_id=2090627054]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
 text = "Main Menu"
 
 [connection signal="pressed" from="VBoxContainer/Resume" to="." method="_on_resume_pressed"]

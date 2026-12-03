@@ -1,0 +1,37 @@
+[gd_resource type="Theme" format=3 uid="uid://oo4nv17aoqyx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vox2s"]
+bg_color = Color(0.20784314, 0.8156863, 0.7176471, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_top = 24.0
+expand_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_628k5"]
+bg_color = Color(0, 0.3372549, 0.32941177, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_top = 24.0
+expand_margin_bottom = 24.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a7upu"]
+bg_color = Color(0.81960785, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_top = 24.0
+expand_margin_bottom = 24.0
+
+[resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_hover_color = Color(2.9480086e-07, 0.15448433, 0.1502958, 1)
+Button/colors/font_pressed_color = Color(2.9480086e-07, 0.15448433, 0.1502958, 1)
+Button/font_sizes/font_size = 60
+Button/styles/hover = SubResource("StyleBoxFlat_vox2s")
+Button/styles/normal = SubResource("StyleBoxFlat_628k5")
+Button/styles/pressed = SubResource("StyleBoxFlat_a7upu")
