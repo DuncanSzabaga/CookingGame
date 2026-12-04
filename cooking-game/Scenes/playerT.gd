@@ -16,15 +16,16 @@ var food_placed = false
 @onready var interactPrompt = get_node("../CanvasLayer/interactPrompt")
 @onready var cross_hair: Label = $"../CanvasLayer/crossHair"
 @onready var tutorial_text: Label = $"../CanvasLayer/tutorialText"
+@onready var skip_label: Label = $"../CanvasLayer/skipLabel"
+
 
 func _ready():
-	plate_taken = false
-	foodbox_clicked = false
-	food_placed = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cross_hair.visible = true
 	if DayScore.current_day == 1 and DayScore.tutorial_active:
 		playTutorial()
+	await get_tree().create_timer(10.0, false).timeout
+	skip_label.text = ""
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
@@ -32,6 +33,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		cross_hair.visible = false
 		interactPrompt.visible = false
 		return
+		
+	if event.is_action_pressed("skip"):
+		skip_label.text = ""
+		DayScore.tutorial_active = false
+		tutorial_text.text = ""
+		locked = false
 
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		if event.is_action_pressed("left_click"):
@@ -159,67 +166,190 @@ func _physics_process(delta: float) -> void:
 	velocity.z = acc.z
 
 	move_and_slide()
+	
 
 func playTutorial():
 	locked = true
+	skip_label.text = "Press 1 to skip tutorial"
 	tutorial_text.text = "Welcome to your first day on the job!"
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Look, it's your first customer!"
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Press [E] to take their order. Make sure you remember it!"
 	locked = false
-	while not DayScore.first_order_taken:
+	while not DayScore.first_order_taken and DayScore.tutorial_active:
 		await get_tree().process_frame
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(5.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Great!"
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "To begin prepping the meal, left click on the stack of plates."
 	await get_tree().create_timer(1.0, false).timeout
-	while not plate_taken:
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
+	while not plate_taken and DayScore.tutorial_active:
 		await get_tree().process_frame
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(1.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Next, left click on an ingredient box to grab an ingredient."
 	await get_tree().create_timer(1.0, false).timeout
-	while not foodbox_clicked:
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
+	while not foodbox_clicked and DayScore.tutorial_active:
 		await get_tree().process_frame
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Left click the plate to place it."
-	while not food_placed:
+	while not food_placed and DayScore.tutorial_active:
 		await get_tree().process_frame
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(1.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Now grab a patty and place it on the grill to cook it."
 	await get_tree().create_timer(3.0, false).timeout
-	while not DayScore.first_patty_cooking:
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
+	while not DayScore.first_patty_cooking and DayScore.tutorial_active:
 		await get_tree().process_frame
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(1.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Wait until the patty is brown and fully cooked before taking it off the grill!"
 	await get_tree().create_timer(15.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(1.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Don't leave cooked patties out for too long."
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Once the burger is fully assembled, press [E] on the customer to give it to them."
-	while not DayScore.order_submitted:
+	while not DayScore.order_submitted and DayScore.tutorial_active:
 		await get_tree().process_frame
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(1.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Great job!"
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Your score will update in the top right corner."
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(1.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "And look, there's a timer!"
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Make sure to complete every order before the timer runs out."
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
 	await get_tree().create_timer(1.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "There is one customer remaining. Good luck!"
 	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = ""
+	tutorialOff()
+
+func tutorialOff():
+	tutorial_text.text = ""
+	locked = false
+	plate_taken = false
+	foodbox_clicked = false
+	food_placed = false
+	skip_label.text = ""

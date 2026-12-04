@@ -42,6 +42,7 @@ func _process(_delta: float) -> void:
 		dayClock.text = "Time left: " + str(minutes) + ":" + str(seconds)
 	scoreLabel.text = "Score: " + str(DayScore.current_day_score) + "/" + str (DayScore.day_perfect_score)
 	if customerCount >= DayScore.num_customers and customersAtWindow1 == 0 and customersAtWindow2 == 0:
+		DayScore.tutorial_active = false
 		await get_tree().create_timer(5.0, false).timeout
 		endDay()
 	
