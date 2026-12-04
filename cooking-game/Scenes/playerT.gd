@@ -5,15 +5,26 @@ var acceleration_speed := 10.0
 var heldObject: Object 
 var _dir := Vector3.ZERO
 
+var locked = false
+var plate_taken = false
+var foodbox_clicked = false
+var food_placed = false
+
 @onready var camera = $CameraHolder
 @onready var raycast = camera.get_node("Camera3D/RayCast3D")
 @onready var holdPosition = camera.get_node("Camera3D/HoldPoint")
 @onready var interactPrompt = get_node("../CanvasLayer/interactPrompt")
 @onready var cross_hair: Label = $"../CanvasLayer/crossHair"
+@onready var tutorial_text: Label = $"../CanvasLayer/tutorialText"
 
 func _ready():
+	plate_taken = false
+	foodbox_clicked = false
+	food_placed = false
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	cross_hair.visible = true
+	if DayScore.current_day == 1 and DayScore.tutorial_active:
+		playTutorial()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape"):
@@ -50,17 +61,18 @@ func _unhandled_input(event: InputEvent) -> void:
 					meal_target = meal_target.get_parent()
 					print("meal_target is Food")
 				meal_target.add_food_to_array(heldObject)
+				food_placed = true
 				print(meal_target.food_array)
 			heldObject.collision_mask = 1
 			heldObject = null
 		else:
 			if raycast.get_collider():
 				heldObject = raycast.get_collider()
-				#print(heldObject.get_parent())
 				if heldObject.is_in_group("Food"):
 					heldObject.freeze = true
 					heldObject.collision_mask = 0
 				elif heldObject.is_in_group("FoodBox"):
+					foodbox_clicked = true
 					var foodbox_type = heldObject.food_type
 					var food = preload("uid://bbsel1d30850u").instantiate()
 					food.food_type = foodbox_type
@@ -70,6 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					heldObject.freeze = true
 					heldObject.collision_mask = 0
 				elif heldObject.is_in_group("Plates"):
+					plate_taken = true
 					var check = get_tree().current_scene.get_node_or_null("Meal")
 					if check != null:
 						check.free()
@@ -81,20 +94,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					heldObject = null
 
-	# setting up how it grades the meal (only for testing)
-	#if event.is_action_pressed("grade"): # the G key (thought g --> grade)
-		#var target = raycast.get_collider()
-		#if target:
-			#if target is Food:
-				#print("target is food")
-				#target = target.get_parent()
-			#if target is Meal:
-				#print("target is meal")
-				# grade bun.patty,bun
-				#var test_order = [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.BUN]
-				#target.grade(test_order)
-
-	if event.is_action_pressed("interact"):
+	if event.is_action_pressed("interact") and !locked:
 		var lookingAt = raycast.get_collider()
 		if lookingAt is Customer and (not lookingAt.orderWasTaken or not lookingAt.orderWasCompleted):
 			lookingAt.interact()
@@ -159,3 +159,67 @@ func _physics_process(delta: float) -> void:
 	velocity.z = acc.z
 
 	move_and_slide()
+
+func playTutorial():
+	locked = true
+	tutorial_text.text = "Welcome to your first day on the job!"
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = "Look, it's your first customer!"
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = "Press [E] to take their order. Make sure you remember it!"
+	locked = false
+	while not DayScore.first_order_taken:
+		await get_tree().process_frame
+	tutorial_text.text = ""
+	await get_tree().create_timer(5.0, false).timeout
+	tutorial_text.text = "Great!"
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = "To begin prepping the meal, left click on the stack of plates."
+	await get_tree().create_timer(1.0, false).timeout
+	while not plate_taken:
+		await get_tree().process_frame
+	tutorial_text.text = ""
+	await get_tree().create_timer(1.0, false).timeout
+	tutorial_text.text = "Next, left click on an ingredient box to grab an ingredient."
+	await get_tree().create_timer(1.0, false).timeout
+	while not foodbox_clicked:
+		await get_tree().process_frame
+	tutorial_text.text = "Left click the plate to place it."
+	while not food_placed:
+		await get_tree().process_frame
+	tutorial_text.text = ""
+	await get_tree().create_timer(1.0, false).timeout
+	tutorial_text.text = "Now grab a patty and place it on the grill to cook it."
+	await get_tree().create_timer(3.0, false).timeout
+	while not DayScore.first_patty_cooking:
+		await get_tree().process_frame
+	tutorial_text.text = ""
+	await get_tree().create_timer(1.0, false).timeout
+	tutorial_text.text = "Wait until the patty is brown and fully cooked before taking it off the grill!"
+	await get_tree().create_timer(15.0, false).timeout
+	tutorial_text.text = ""
+	await get_tree().create_timer(1.0, false).timeout
+	tutorial_text.text = "Don't leave cooked patties out for too long."
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = ""
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = "Once the burger is fully assembled, press [E] on the customer to give it to them."
+	while not DayScore.order_submitted:
+		await get_tree().process_frame
+	tutorial_text.text = ""
+	await get_tree().create_timer(1.0, false).timeout
+	tutorial_text.text = "Great job!"
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = "Your score will update in the top right corner."
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = ""
+	await get_tree().create_timer(1.0, false).timeout
+	tutorial_text.text = "And look, there's a timer!"
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = "Make sure to complete every order before the timer runs out."
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = ""
+	await get_tree().create_timer(1.0, false).timeout
+	tutorial_text.text = "There is one customer remaining. Good luck!"
+	await get_tree().create_timer(3.0, false).timeout
+	tutorial_text.text = ""

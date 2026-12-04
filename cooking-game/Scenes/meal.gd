@@ -24,6 +24,11 @@ const menuList = [
 	{"name": "Salad", "order": [Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO]}
 ]
 
+static func get_order() -> Dictionary:
+	if DayScore.current_day == 1:
+		return menuList.slice(0, -2).pick_random().duplicate(true)
+	return menuList.pick_random().duplicate(true)
+	
 func add_food_to_array(food_item):
 	food_item.get_parent().remove_child(food_item)
 	add_child(food_item)
@@ -35,6 +40,7 @@ func add_food_to_array(food_item):
 	food_array.append(food_item.food_type)
 
 func grade(order: Array):
+	DayScore.order_submitted = true
 	print("you submitted ", food_array)
 	print("order was ", order)
 	if food_array.size() == 0:
@@ -58,18 +64,6 @@ func grade(order: Array):
 		for food in meal_check: # If food is on the plate that shouldn't be
 			print(food, " should not be here, -3. Score is ", score)
 			score -= 3
-		
-		#if food_array.size() == order.size():
-			#for food in order:
-				#perfect_score += 10
-				#if food_array[loop_counter] == order[loop_counter]:
-					#print("scored loop counter")
-					#score += 10
-				#else:
-					#score -= 9
-					#print("scored loop counter")
-				#loop_counter += 1
-		#else: #If the meal size is different from the order size
 		if order == [Food.FOOD_TYPES.COOKED_PATTY] or order == [Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO]:
 			print("order is patty or salad. Score is ", score)
 		else:

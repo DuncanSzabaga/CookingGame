@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bknc03t7wmebv"]
+
+[sub_resource type="GDScript" id="GDScript_wgyhe"]
+script/source = "extends Control
+
+@onready var tutorial_text: Label = $\".\"
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	if DayScore.current_day == 1:
+		tutorialActive = true
+		print(\"tutorial is active\")
+	if tutorialActive:
+		tutorial_text.text = \"Tutorial on\"
+	else:
+		tutorial_text.text = \"\"
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(_delta: float) -> void:
+	pass
+"
+
+[node name="Tutorial" type="Control" unique_id=1443913849]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_wgyhe")
+
+[node name="TutorialText" type="Label" parent="." unique_id=564774960]
+layout_mode = 0
+offset_left = 892.0
+offset_top = 911.0
+offset_right = 1118.0
+offset_bottom = 1020.0
+theme_override_font_sizes/font_size = 79
+text = "Hello"

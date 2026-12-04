@@ -36,6 +36,8 @@ func _ready() -> void:
 	
 func _process(delta: float) -> void:
 	if is_cooking:
+		if food_type == 1:
+			DayScore.first_patty_cooking = true
 		cooking_timer += delta
 		if cooking_timer >= 7.5:
 			cooking_timer = 0.0

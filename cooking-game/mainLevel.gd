@@ -71,6 +71,7 @@ func spawnCustomer():
 
 func orderTaken(customer):
 	print("order taken")
+	DayScore.first_order_taken = true
 	activeOrders.append(customer)
 	await get_tree().create_timer(5.0, false).timeout
 

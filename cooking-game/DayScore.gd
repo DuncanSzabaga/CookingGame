@@ -7,6 +7,11 @@ var day_perfect_score = 0.0
 var end_day_score = 0.0
 var total_score = 0.0
 
+var tutorial_active = true
+var first_order_taken = false
+var first_patty_cooking = false
+var order_submitted = false
+
 var customers_per_level = [2, 4, 6, 7, 9, 11, 14, 18]
 
 func calculate_end_day_score():
@@ -22,3 +27,6 @@ func next_day():
 func reset_day():
 	current_day_score = 0.0
 	day_perfect_score = 0.0
+	order_submitted = false
+	first_patty_cooking = false
+	first_order_taken = false

@@ -40,7 +40,7 @@ func _ready() -> void:
 	body.material_override = material
 	
 	# set customer order
-	menuItem = Meal.menuList.pick_random()
+	menuItem = Meal.get_order()
 	order = menuItem["order"]
 	text = OrderTexts.get_order_text(menuItem["name"])
 	
