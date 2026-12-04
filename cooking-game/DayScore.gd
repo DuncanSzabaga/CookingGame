@@ -18,3 +18,7 @@ func next_day():
 		num_customers = customers_per_level[current_day-1]
 	current_day_score = 0.0
 	day_perfect_score = 0.0
+
+func reset_day():
+	current_day_score = 0.0
+	day_perfect_score = 0.0

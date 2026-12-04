@@ -31,4 +31,6 @@ func _process(delta: float) -> void:
 func _on_button_pressed() -> void:
 	if passed:
 		DayScore.next_day()
+	else:
+		DayScore.reset_day()
 	get_tree().change_scene_to_file("res://main_level.tscn")
