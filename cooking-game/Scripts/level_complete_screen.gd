@@ -15,11 +15,13 @@ func _ready() -> void:
 		background.texture = preload("res://Assets/screens/win-screen-ftf.png")
 		passed = true
 		button.text = "Next Level"
+		SfxManager.global_play_sound(preload("uid://k6cjxnt1wiqh"), -20.0)
 	else:
 		background.texture = preload("res://Assets/screens/lose-screen-ftf.png")
 		passed = false
 		button.text = "Retry Level"
-	score.text = str(int(DayScore.end_day_score))
+		SfxManager.global_play_sound(preload("uid://cfk7ia4acvsde"), -20.0)
+	score.text = str(int(DayScore.end_day_score)) + "%"
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://fn6hxfln7c4x" path="res://Scenes/main_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/screens/foodTruckFrenzy.png" id="2_bg"]
 [ext_resource type="Theme" uid="uid://oo4nv17aoqyx" path="res://Assets/themes/button_theme.tres" id="3_8saeu"]
+[ext_resource type="AudioStream" uid="uid://cfjudkvjuk4ig" path="res://Assets/sounds/music/burger-menu.mp3" id="4_ghw46"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj58m"]
 corner_radius_top_left = 539
@@ -73,6 +74,11 @@ text = "Controls
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 text = "Quit"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=911521867]
+stream = ExtResource("4_ghw46")
+volume_db = -25.544
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="VBoxContainer/ControlButton" to="." method="_on_control_button_pressed"]

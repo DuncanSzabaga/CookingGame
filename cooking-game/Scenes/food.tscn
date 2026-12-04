@@ -2,12 +2,14 @@
 
 [ext_resource type="Script" uid="uid://b5u2m3mp70kqo" path="res://Scenes/food.gd" id="1_h4kkx"]
 [ext_resource type="CylinderMesh" uid="uid://c5oye16nsxllj" path="res://Assets/ingredients/tomato.tres" id="2_fhto3"]
+[ext_resource type="AudioStream" uid="uid://cf7dmm4gnav3b" path="res://Assets/sounds/sfx/burger-cook.mp3" id="3_h4kkx"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_b6l7d"]
 height = 0.1
 radius = 0.41
 
 [node name="Food" type="RigidBody3D" unique_id=2019484496 groups=["Food"]]
+lock_rotation = true
 script = ExtResource("1_h4kkx")
 
 [node name="FoodItem" type="MeshInstance3D" parent="." unique_id=659124121]
@@ -15,3 +17,7 @@ mesh = ExtResource("2_fhto3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1885556597]
 shape = SubResource("CylinderShape3D_b6l7d")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=917521979]
+stream = ExtResource("3_h4kkx")
+volume_db = -41.869

@@ -36,7 +36,10 @@ func _process(_delta: float) -> void:
 	@warning_ignore("integer_division")
 	var minutes = secondsLeft / 60
 	var seconds = secondsLeft % 60
-	dayClock.text = "Time left: " + str(minutes) + ":" + str(seconds)
+	if seconds < 10:
+		dayClock.text = "Time left: " + str(minutes) + ":0" + str(seconds)
+	else:
+		dayClock.text = "Time left: " + str(minutes) + ":" + str(seconds)
 	scoreLabel.text = "Score: " + str(DayScore.current_day_score) + "/" + str (DayScore.day_perfect_score)
 	if customerCount >= DayScore.num_customers and customersAtWindow1 == 0 and customersAtWindow2 == 0:
 		await get_tree().create_timer(5.0, false).timeout
@@ -54,6 +57,8 @@ func spawnCustomer():
 		var customer = customer_scene.instantiate()
 		add_child(customer)
 		customer.global_position = spawnPoint.global_position
+		customer.global_position.x += randf_range(-8.0, 8.0)
+		customer.global_position.z += randf_range(-3.0, 3.0)
 		customer.orderTaken.connect(orderTaken)
 		customer.orderCompleted.connect(orderCompleted)
 

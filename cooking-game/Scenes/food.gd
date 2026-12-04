@@ -28,6 +28,7 @@ var food_mesh_array = [
 ]
 
 var cooking_timer = 0.0
+var wait_timer = 0.0
 var is_cooking: bool = false
 
 func _ready() -> void:
@@ -36,12 +37,17 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if is_cooking:
 		cooking_timer += delta
-		if cooking_timer >= 5:
+		if cooking_timer >= 7.5:
 			cooking_timer = 0.0
 			if food_type >= 1 and food_type < 4: # patty types
 				food_type += 1
 				update_food()
 			else:
+				queue_free()
+	else:
+		if food_type == FOOD_TYPES.COOKED_PATTY and is_in_group("Food"):
+			wait_timer += delta
+			if wait_timer >= 10:
 				queue_free()
 
 func update_food():

@@ -71,27 +71,28 @@ func _unhandled_input(event: InputEvent) -> void:
 					heldObject.collision_mask = 0
 				elif heldObject.is_in_group("Plates"):
 					var check = get_tree().current_scene.get_node_or_null("Meal")
-					if check == null:
-						var plate = preload("uid://beh5k7nckfs7i").instantiate()
-						get_tree().current_scene.add_child(plate)
-						plate.position = heldObject.position
-						plate.position.x -= 1.5
+					if check != null:
+						check.free()
+					var plate = preload("uid://beh5k7nckfs7i").instantiate()
+					get_tree().current_scene.add_child(plate)
+					plate.position = heldObject.position
+					plate.position.x -= 1.5
 					heldObject = null
 				else:
 					heldObject = null
 
-	# setting up how it grades the meal
-	if event.is_action_pressed("grade"): # the G key (thought g --> grade)
-		var target = raycast.get_collider()
-		if target:
-			if target is Food:
-				print("target is food")
-				target = target.get_parent()
-			if target is Meal:
-				print("target is meal")
+	# setting up how it grades the meal (only for testing)
+	#if event.is_action_pressed("grade"): # the G key (thought g --> grade)
+		#var target = raycast.get_collider()
+		#if target:
+			#if target is Food:
+				#print("target is food")
+				#target = target.get_parent()
+			#if target is Meal:
+				#print("target is meal")
 				# grade bun.patty,bun
-				var test_order = [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.BUN]
-				target.grade(test_order)
+				#var test_order = [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.BUN]
+				#target.grade(test_order)
 
 	if event.is_action_pressed("interact"):
 		var lookingAt = raycast.get_collider()
