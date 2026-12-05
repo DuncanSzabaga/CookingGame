@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bov65y5vhmcm4"]
 
 [ext_resource type="Script" uid="uid://r5fnjk187dix" path="res://Scenes/controls.gd" id="1_e8c2f"]
-[ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/foodTruckFrenzy.png" id="2_ejwpf"]
+[ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/screens/foodTruckFrenzy.png" id="2_ejwpf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e8c2f"]
 bg_color = Color(0.0003690046, 0.045695875, 0.045695875, 0.9098039)
@@ -35,37 +35,27 @@ stretch_mode = 6
 
 [node name="Panel" type="Panel" parent="." unique_id=1196650706]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -600.0
-offset_top = -500.0
-offset_right = 600.0
-offset_bottom = 500.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_e8c2f")
 
 [node name="Label" type="Label" parent="Panel" unique_id=1807597624]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -496.5
-offset_top = -106.5
-offset_right = 496.5
-offset_bottom = 106.5
+anchors_preset = -1
+anchor_top = 0.178
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/line_spacing = 50
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 32
 text = "Press E to interact with obects
 Press WASD to move
-Press ESC to pause, press ESC to unpause"
+Press ESC to pause/unpause"
+horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1402736519]
 layout_mode = 1

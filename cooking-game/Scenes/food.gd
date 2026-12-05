@@ -16,14 +16,14 @@ enum FOOD_TYPES {
 @export var food_type: FOOD_TYPES = FOOD_TYPES.BUN
 
 var food_mesh_array = [
-	preload("res://Assets/ingredients/bottom_bun.tres"),
+	preload("uid://c8oyh7bs28q8f"),
 	preload("uid://baxltgrrkusby"),
 	preload("uid://rdgc3veay0mb"),
 	preload("uid://ctxkdojvek4db"),
 	preload("uid://cggjjgtbevsu6"),
 	preload("uid://c4yjrg0ktirfu"),
-	preload("res://Assets/ingredients/lettuce.tres"),
-	preload("res://Assets/ingredients/onion.tres"),
+	preload("uid://fbtlrl706107"),
+	preload("uid://c0e0l5rtyia5n"),
 	preload("uid://c5oye16nsxllj")
 ]
 

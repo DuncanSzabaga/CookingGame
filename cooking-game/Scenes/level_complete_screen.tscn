@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cmqvk2reolrma"]
 
 [ext_resource type="Script" uid="uid://dg0cp1nabo8it" path="res://Scripts/level_complete_screen.gd" id="1_kh1sa"]
-[ext_resource type="Texture2D" uid="uid://luy5ffm548n0" path="res://Assets/screens/win-screen-ftf.png" id="2_dsgku"]
+[ext_resource type="Texture2D" uid="uid://dqcwqium2ggyo" path="res://Assets/screens/lose-screen-ftf.png" id="2_kh1sa"]
 [ext_resource type="Theme" uid="uid://i5jt4lq46il2" path="res://Assets/themes/alt_button_theme.tres" id="3_vc44a"]
 
 [node name="LevelCompleteScreen" type="Control" unique_id=1581325816]
@@ -13,33 +13,47 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_kh1sa")
 
-[node name="Background" type="TextureRect" parent="." unique_id=1754824102]
-layout_mode = 0
-offset_top = -10.525
-offset_right = 1232.0
-offset_bottom = 695.475
-scale = Vector2(1.56, 1.56)
-texture = ExtResource("2_dsgku")
+[node name="Background" type="TextureRect" parent="." unique_id=490408367]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_kh1sa")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Score" type="Label" parent="." unique_id=1550639623]
-layout_mode = 0
-offset_left = 843.0
-offset_top = 617.0
-offset_right = 1069.0
-offset_bottom = 798.0
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 110.28
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_colors/font_color = Color(0.81960785, 0.003921569, 0, 1)
 theme_override_colors/font_outline_color = Color(0.9882353, 0.99215686, 0.99215686, 1)
 theme_override_constants/outline_size = 34
-theme_override_font_sizes/font_size = 132
+theme_override_font_sizes/font_size = 76
 text = "100"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="." unique_id=19825303]
-layout_mode = 0
-offset_left = 1233.0
-offset_top = 715.0
-offset_right = 1583.0
-offset_bottom = 861.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -5.0
+offset_bottom = -10.0
+grow_horizontal = 0
+grow_vertical = 0
 theme = ExtResource("3_vc44a")
+theme_override_font_sizes/font_size = 24
 text = "Next Level"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

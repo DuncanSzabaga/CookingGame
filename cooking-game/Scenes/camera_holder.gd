@@ -1,7 +1,7 @@
 
 extends Node3D
 
-var mouseSensitivity := 0.1
+var mouseSensitivity := 0.15
 @onready var camera = $Camera3D
 
 func _ready() -> void:

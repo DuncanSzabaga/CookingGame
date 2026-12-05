@@ -8,3 +8,4 @@ material = SubResource("StandardMaterial3D_twli5")
 top_radius = 0.41
 bottom_radius = 0.41
 height = 0.1
+radial_segments = 18

@@ -9,4 +9,5 @@ clearcoat = 0.6
 material = SubResource("StandardMaterial3D_y12ck")
 inner_radius = 0.174
 outer_radius = 0.272
+rings = 16
 ring_segments = 3

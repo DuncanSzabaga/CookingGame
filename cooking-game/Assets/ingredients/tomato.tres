@@ -10,3 +10,4 @@ material = SubResource("StandardMaterial3D_dn33a")
 top_radius = 0.3
 bottom_radius = 0.3
 height = 0.04
+radial_segments = 16

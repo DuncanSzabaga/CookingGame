@@ -2,10 +2,18 @@
 
 [ext_resource type="Script" uid="uid://yatpxmnpvyjx" path="res://Scenes/playerT.gd" id="1_he80n"]
 [ext_resource type="Script" uid="uid://d180h5gmihr2k" path="res://Scenes/camera_holder.gd" id="1_yqxwx"]
+[ext_resource type="AudioStream" uid="uid://cgnbhjgwd4fis" path="res://Assets/sounds/sfx/burger-steps.mp3" id="3_pahte"]
+[ext_resource type="Script" uid="uid://cdagel762sdby" path="res://Scenes/step_sound.gd" id="4_r6twh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nv3ht"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_iaa7r"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ctebd"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_he80n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pahte"]
 
 [node name="PlayerTest" type="Node3D" unique_id=819322259]
 
@@ -31,7 +39,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017298222, 0.58108205, 0.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.29637575, -2.1149366)
 
 [node name="RayCast3D" type="RayCast3D" parent="Player/CameraHolder/Camera3D" unique_id=169583573]
-target_position = Vector3(0, 0, -10)
+target_position = Vector3(0, 0, -3.5)
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="Player" unique_id=1717634678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0235028, 0)
+stream = ExtResource("3_pahte")
+volume_db = -29.907
+script = ExtResource("4_r6twh")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1457948171]
 
@@ -41,19 +55,19 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -34.5
-offset_right = 20.0
-offset_bottom = 34.5
+offset_left = -9.0
+offset_top = -18.0
+offset_right = 29.0
+offset_bottom = 51.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5, 0.5)
 theme_override_font_sizes/font_size = 50
 text = "+"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="interactPrompt" type="Label" parent="CanvasLayer" unique_id=2083150505]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -65,27 +79,41 @@ offset_right = 173.0
 offset_bottom = 93.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 50
 text = "[E] to interact"
+label_settings = SubResource("LabelSettings_ctebd")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="tutorialText" type="Label" parent="CanvasLayer" unique_id=330015634]
-offset_left = 4.0
-offset_top = 947.0
-offset_right = 1918.0
-offset_bottom = 1042.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -159.0
+offset_top = -95.0
+offset_right = 159.0
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_constants/outline_size = 32
 theme_override_font_sizes/font_size = 42
+label_settings = SubResource("LabelSettings_he80n")
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="skipLabel" type="Label" parent="CanvasLayer" unique_id=342855905]
 modulate = Color(1, 1, 1, 0.5)
-offset_left = 6.0
-offset_top = 1018.0
-offset_right = 1921.0
-offset_bottom = 1072.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -957.5
+offset_top = -54.0
+offset_right = 957.5
+grow_horizontal = 2
+grow_vertical = 0
 theme_override_font_sizes/font_size = 32
+label_settings = SubResource("LabelSettings_pahte")
 horizontal_alignment = 1
 vertical_alignment = 1

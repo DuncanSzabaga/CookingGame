@@ -17,7 +17,7 @@ func _ready() -> void:
 		button.text = "Next Level"
 		SfxManager.global_play_sound(preload("uid://k6cjxnt1wiqh"), -20.0)
 	else:
-		background.texture = preload("res://Assets/screens/lose-screen-ftf.png")
+		background.texture = preload("uid://dqcwqium2ggyo")
 		passed = false
 		button.text = "Retry Level"
 		SfxManager.global_play_sound(preload("uid://cfk7ia4acvsde"), -20.0)

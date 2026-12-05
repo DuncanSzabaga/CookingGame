@@ -152,6 +152,7 @@ func _physics_process(delta: float) -> void:
 	_dir = _dir.normalized()
 
 	var target_velocity = _dir * walk_speed
+	
 
 	var acc = Vector3(
 		velocity.x,
@@ -164,7 +165,12 @@ func _physics_process(delta: float) -> void:
 
 	velocity.x = acc.x
 	velocity.z = acc.z
-
+	
+	if (input.x > 0 or input.y > 0) and $StepSound.playing == false:
+		$StepSound.seek(0.0)
+		$StepSound.play()
+	elif input.x == 0 and input.y == 0 and $StepSound.get_playback_position() >= 0.3:
+		$StepSound.stop()
 	move_and_slide()
 	
 
@@ -183,7 +189,7 @@ func playTutorial():
 		tutorialOff()
 		return
 		
-	tutorial_text.text = "Press [E] to take their order. Make sure you remember it!"
+	tutorial_text.text = "Press [E] to take their order. Make sure you remember it."
 	locked = false
 	while not DayScore.first_order_taken and DayScore.tutorial_active:
 		await get_tree().process_frame
@@ -233,7 +239,7 @@ func playTutorial():
 		tutorialOff()
 		return
 		
-	tutorial_text.text = "Left click the plate to place it."
+	tutorial_text.text = "Left click the plate while holding food to plate it."
 	while not food_placed and DayScore.tutorial_active:
 		await get_tree().process_frame
 	if not DayScore.tutorial_active:
@@ -264,7 +270,7 @@ func playTutorial():
 		tutorialOff()
 		return
 		
-	tutorial_text.text = "Wait until the patty is brown and fully cooked before taking it off the grill!"
+	tutorial_text.text = "Wait until the patty is brown and fully cooked before taking it off the grill."
 	await get_tree().create_timer(15.0, false).timeout
 	if not DayScore.tutorial_active:
 		tutorialOff()
@@ -319,7 +325,7 @@ func playTutorial():
 		tutorialOff()
 		return
 		
-	tutorial_text.text = "And look, there's a timer!"
+	tutorial_text.text = "There's also a timer."
 	await get_tree().create_timer(3.0, false).timeout
 	if not DayScore.tutorial_active:
 		tutorialOff()

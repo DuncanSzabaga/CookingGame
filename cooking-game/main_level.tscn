@@ -6,6 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://bi1uxhvjm422v" path="res://Scenes/customer.tscn" id="3_5ymk8"]
 [ext_resource type="AudioStream" uid="uid://b3dhjph0a84q6" path="res://Assets/sounds/music/burger-level.mp3" id="5_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://drhmchjye5m68" path="res://pause_menu.tscn" id="6_4mnpp"]
+[ext_resource type="Shader" uid="uid://6jny47cy2u8i" path="res://shaders/ps1_post_process.gdshader" id="7_ctebd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_geerw"]
+shader = ExtResource("7_ctebd")
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_05as6"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -35,9 +39,24 @@ albedo_color = Color(0.36847022, 0.4792263, 0, 1)
 material = SubResource("StandardMaterial3D_5ymk8")
 size = Vector3(60, 1, 60)
 
+[sub_resource type="LabelSettings" id="LabelSettings_he80n"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_pahte"]
+
 [node name="MainLevel" type="Node3D" unique_id=1696884663]
 script = ExtResource("1_05as6")
 customer_scene = ExtResource("3_5ymk8")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=588887070]
+
+[node name="classic_shader" type="ColorRect" parent="CanvasLayer" unique_id=1298308585]
+material = SubResource("ShaderMaterial_geerw")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1816802059]
 environment = SubResource("Environment_4mnpp")
@@ -88,24 +107,24 @@ autostart = true
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -21.0
-offset_right = -17.0
+offset_left = -9.0
+offset_right = -3.0
 offset_bottom = 69.0
 grow_horizontal = 0
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 40
+label_settings = SubResource("LabelSettings_he80n")
 
 [node name="scoreLabel" type="Label" parent="clockCanvas" unique_id=1417429678]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -20.0
-offset_top = 60.0
-offset_right = -15.0
-offset_bottom = 173.0
+offset_left = -10.0
+offset_top = 21.0
+offset_right = -3.0
+offset_bottom = 113.0
 grow_horizontal = 0
 size_flags_horizontal = 4
-theme_override_font_sizes/font_size = 40
+label_settings = SubResource("LabelSettings_pahte")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1718097741]
 stream = ExtResource("5_5ymk8")

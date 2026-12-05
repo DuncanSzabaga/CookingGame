@@ -7,8 +7,12 @@
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_iaa7r"]
 radius = 0.4008789
 height = 1.5
+radial_segments = 6
+rings = 2
 
 [sub_resource type="SphereMesh" id="SphereMesh_xo5bu"]
+radial_segments = 8
+rings = 4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fp685"]
 albedo_color = Color(0, 0, 0, 1)
@@ -17,11 +21,14 @@ albedo_color = Color(0, 0, 0, 1)
 material = SubResource("StandardMaterial3D_fp685")
 radius = 0.0546875
 height = 0.18734741
+radial_segments = 4
+rings = 1
 
 [node name="Customer" type="CharacterBody3D" unique_id=1323502236 groups=["Customer"]]
 script = ExtResource("1_fp685")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1028882411]
+visible = false
 shape = SubResource("CapsuleShape3D_nv3ht")
 
 [node name="Body" type="MeshInstance3D" parent="." unique_id=132196527]
