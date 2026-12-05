@@ -9,6 +9,8 @@ lightmap_size_hint = Vector2i(17, 19)
 material = SubResource("StandardMaterial3D_jer5r")
 top_radius = 0.6
 height = 1.5
+radial_segments = 16
+rings = 1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mj58m"]
 albedo_color = Color(0, 0, 0, 1)
@@ -16,6 +18,7 @@ albedo_color = Color(0, 0, 0, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_xo5bu"]
 material = SubResource("StandardMaterial3D_mj58m")
 height = 0.02355957
+radial_segments = 16
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r00ft"]
 albedo_color = Color(0.72464263, 0.7246426, 0.7246426, 1)
@@ -25,6 +28,8 @@ metallic = 1.0
 material = SubResource("StandardMaterial3D_r00ft")
 inner_radius = 0.516
 outer_radius = 0.6
+rings = 16
+ring_segments = 8
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_fhitt"]
 height = 1.5

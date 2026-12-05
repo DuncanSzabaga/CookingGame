@@ -2,3 +2,4 @@
 
 [resource]
 height = 0.025
+radial_segments = 18
