@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-var walk_speed := 8.0
+var walk_speed := 5.0
 var acceleration_speed := 10.0
 var heldObject: Object 
 var _dir := Vector3.ZERO
