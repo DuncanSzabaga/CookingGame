@@ -8,6 +8,7 @@ metallic = 1.0
 lightmap_size_hint = Vector2i(17, 19)
 material = SubResource("StandardMaterial3D_jer5r")
 top_radius = 0.6
+bottom_radius = 0.45
 height = 1.5
 radial_segments = 16
 rings = 1
