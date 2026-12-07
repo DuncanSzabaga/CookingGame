@@ -111,9 +111,6 @@ albedo_color = Color(0.585062, 0.585062, 0.5850621, 1)
 [sub_resource type="PlaneMesh" id="PlaneMesh_xo5bu"]
 material = SubResource("StandardMaterial3D_vdt7f")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_8jolu"]
-size = Vector3(8.13208, 1, 5.9553223)
-
 [node name="Truck" type="Node3D" unique_id=1179344976]
 
 [node name="Box" parent="." unique_id=1602549412 instance=ExtResource("1_ncoh0")]
@@ -330,10 +327,3 @@ mesh = SubResource("BoxMesh_8jolu")
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=637380153]
 transform = Transform3D(-7.496503e-08, 1, 0, -1.715, -4.371139e-08, 0, 0, 0, 1, -3.9596586, 1.1882687, 0.27656865)
 mesh = SubResource("PlaneMesh_xo5bu")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1303363152]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6971514, 0)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1339350014]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016479492, 0.68800974, 0.0045166016)
-shape = SubResource("BoxShape3D_8jolu")
