@@ -2,7 +2,10 @@ extends CharacterBody3D
 class_name Customer
 @onready var letter_display_timer_2: Timer = $LetterDisplayTimer2
 @onready var label: Label3D = $Label3D
-@onready var body_mesh: MeshInstance3D = $character/GeneralSkeleton/HumanM_BodyMesh
+@onready var body_mesh: MeshInstance3D = $Model/GeneralSkeleton/HumanM_BodyMesh
+@onready var animation_player: AnimationPlayer = $Model/AnimationPlayer
+@onready var model: Node3D = $Model
+
 
 var menuItem
 var order = []
@@ -27,6 +30,7 @@ signal orderCompleted(customer)
 signal finished_displaying()
 
 func _ready() -> void:
+	animation_player.play("HumanM_Walk01_Forward")
 	label.visible = false
 	label.text = ""
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -59,6 +63,7 @@ func interact():
 			print("orderCompleted")
 
 func walkTo(pos: Vector3):
+	animation_player.play("HumanM_Walk01_Forward")
 	targetPos = pos
 	hasTarget = true
 
@@ -68,14 +73,30 @@ func _physics_process(delta: float) -> void:
 		var direction = targetPos - global_position
 		direction.y = 0
 
+		# standing still
 		if direction.length() < 0.2:
 			hasTarget = false
 			velocity.x = 0
 			velocity.z = 0
+			animation_player.play("HumanM_Idle01")
+
+			# face positive z when idle
+			model.look_at(
+				model.global_position + Vector3.BACK,
+				Vector3.UP,
+				true
+			)
 		else:
 			direction = direction.normalized()
 			velocity.x = direction.x * speed
 			velocity.z = direction.z * speed
+
+			# Face the direction of movement.
+			model.look_at(
+				model.global_position + direction,
+				Vector3.UP,
+				true
+			)
 
 	move_and_slide()
 
@@ -83,6 +104,7 @@ func _physics_process(delta: float) -> void:
 # -------------- Dialogue stuff ---------------------
 
 func display_text(text_to_display: String):
+	animation_player.play("HumanM_Talk01")
 	is_talking = true
 	letter_display_timer_2.stop()
 

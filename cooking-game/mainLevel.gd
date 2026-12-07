@@ -54,10 +54,11 @@ func endDay():
 func spawnCustomer():
 	if customerCount < DayScore.num_customers:
 		customerCount += 1
-		print("spawing customer")
+		print("spawing customer ", customerCount)
 		var customer = customer_scene.instantiate()
 		add_child(customer)
 		customer.global_position = spawnPoint.global_position
+		# randomize customer spawn position
 		customer.global_position.x += randf_range(-8.0, 8.0)
 		customer.global_position.z += randf_range(-3.0, 3.0)
 		customer.orderTaken.connect(orderTaken)
@@ -65,6 +66,7 @@ func spawnCustomer():
 
 		window1Line.append(customer)
 		update_lines()
+		print("customers walking")
 		print("current customer count: ", customerCount)
 		print("customer limit: ", DayScore.num_customers)
 		print("customers at window 1: ", customersAtWindow1)

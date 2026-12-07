@@ -50,6 +50,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7556215, 0)
 mesh = SubResource("TorusMesh_xo5bu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1924069709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.016601205, 0)
 shape = SubResource("CylinderShape3D_fhitt")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=395020840]

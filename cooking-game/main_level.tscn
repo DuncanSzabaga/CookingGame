@@ -62,7 +62,7 @@ mouse_filter = 2
 environment = SubResource("Environment_4mnpp")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1441338271]
-transform = Transform3D(0.7108661, 0.6981408, 0.085257664, -0.054284252, -0.06639735, 0.99631554, 0.70122933, -0.712875, -0.009301571, 10.069791, -0.23712921, 24.578724)
+transform = Transform3D(0.6256289, 0.77866405, 0.04765258, 0.02191168, -0.078599066, 0.9966654, 0.77981305, -0.6224985, -0.06623572, 3.6681108, -0.23712921, 28.19521)
 shadow_enabled = true
 
 [node name="Truck" parent="." unique_id=1179344976 instance=ExtResource("1_bhu08")]
@@ -74,13 +74,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8059459, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -12.391109)
 
 [node name="customerWindowPoint" type="Marker3D" parent="." unique_id=1723324872]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.977472, 1, -4.6025076)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.977472, 1, -4.0802464)
 
 [node name="customerWaitingArea" type="Marker3D" parent="." unique_id=2014622001]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.009184, 1, -4.6025076)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.009184, 1, -4.0802464)
 
 [node name="customerFinishedPoint" type="Marker3D" parent="." unique_id=1574667847]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.633917, 1, -4.6025076)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.633917, 1, -4.0802464)
 
 [node name="waitTime" type="Timer" parent="." unique_id=761201027]
 wait_time = 20.0

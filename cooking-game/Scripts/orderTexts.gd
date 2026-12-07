@@ -8,52 +8,52 @@ var plainBurgerText: Array[String] = [
 ]
 
 var BurgerWithLettuceText: Array[String] = [
-	"Can I get a burger with just lettuce?",
+	"Can I get a burger with lettuce?",
 	"I want lettuce on my burger. No other toppings!",
 	"Give me a burger with lettuce, please.",
 	"Could I have a burger? Lettuce only!"
 ]
 
 var BurgerWithTomatoText: Array[String] = [
-	"Can I get a burger with just tomato?",
-	"I want tomato on my burger. Nothing else!",
+	"Can I get a burger with tomato?",
+	"I want tomato on my burger. Nothing else!", 
 	"Give me a burger with tomato, please.",
 	"Could I have a burger? Tomato only!"
 ]
 
 var BurgerWithOnionText: Array[String] = [
-	"Can I get a burger with just onion?",
+	"Can I get a burger with onion?",
 	"I want onion on my burger. No other toppings!",
 	"Give me a burger with onion, please.",
 	"Could I have a burger? Onion only!"
 ]
 
 var BurgerWithLettuceAndTomatoText: Array[String] = [
-	"Can I get a burger with lettuce and tomato only?",
+	"Can I get a burger with lettuce and tomato?",
 	"I want lettuce and tomato on my burger.",
 	"Give me a burger with just lettuce and tomato.",
-	"Could I please get a burger? Only lettuce and tomato on top!"
+	"Could I please get a burger? With lettuce and tomato."
 ]
 
 var BurgerWithLettuceAndOnionText: Array[String] = [
-	"Can I get a burger with lettuce and onion only?",
-	"I want lettuce and onion on my burger. No cheese or tomato!",
+	"Can I get a burger with lettuce and onion?",
+	"I want lettuce and onion on my burger.",
 	"Give me a burger with just lettuce and onion.",
 	"Could I please get a burger? Only lettuce and onion on top!"
 ]
 
 var BurgerWithTomatoAndOnionText: Array[String] = [
-	"Can I get a burger with tomato and onion only?",
-	"I want tomato and onion on my burger. No cheese or lettuce!",
+	"Can I get a burger with tomato and onion?",
+	"I want tomato and onion on my burger. No other toppings!",
 	"Give me a burger with just tomato and onion.",
-	"Could I please get a burger? Only tomato and onion on top!"
+	"Could I please get a burger? Tomato and onion for toppings."
 ]
 
 var BurgerWithLettuceTomatoAndOnionText: Array[String] = [
 	"Can I get a burger with lettuce, tomato, and onion?",
 	"I want lettuce, tomato, and onion on my burger.",
 	"Give me a burger with all three vegetables and no cheese.",
-	"Could I have a burger with lettuce, tomato, and onion only?"
+	"Could I have a burger with lettuce, tomato, and onion?"
 ]
 
 var CheeseburgerText: Array[String] = [
@@ -66,50 +66,50 @@ var CheeseburgerText: Array[String] = [
 var CheeseburgerWithLettuceText: Array[String] = [
 	"Can I get a burger with lettuce and cheese?",
 	"I want cheese and lettuce on my burger!",
-	"Give me a burger. With cheese and lettuce.",
+	"Give me a burger. Cheese and lettuce as toppings.",
 	"May I please get a cheeseburger with lettuce?"
 ]
 
 var CheeseburgerWithTomatoText: Array[String] = [
-	"Can I get a cheeseburger with just tomato?",
-	"I want cheese and tomato on my burger. No lettuce or onion!",
-	"Give me a burger with only cheese and tomato.",
-	"May I please get a cheeseburger? Tomato is the only extra!"
+	"Can I get a cheeseburger with tomato?",
+	"I want cheese and tomato on my burger. No other toppings.",
+	"Give me a burger with cheese and tomato.",
+	"May I please get a cheeseburger? Can you add tomatoes on top?"
 ]
 
 var CheeseburgerWithOnionText: Array[String] = [
-	"Can I get a cheeseburger with just onion?",
-	"I want cheese and onion on my burger. No lettuce or tomato!",
-	"Give me a burger with only cheese and onion.",
-	"May I please get a cheeseburger? Onion is the only extra!"
+	"Can I get a cheeseburger with onion?",
+	"I want cheese and onion on my burger. No other toppings.",
+	"Give me a burger with cheese and onion.",
+	"May I please get a cheeseburger? Add onion too!"
 ]
 
 var CheeseburgerWithLettuceAndTomatoText: Array[String] = [
-	"Can I get a cheeseburger with lettuce and tomato? No onion!",
+	"Can I get a cheeseburger with lettuce and tomato?",
 	"I want cheese, lettuce, and tomato on my burger.",
 	"Give me a cheeseburger with just lettuce and tomato.",
-	"Could I have a burger with cheese, lettuce, and tomato only?"
+	"Could I have a burger with cheese, lettuce, and tomato?"
 ]
 
 var CheeseburgerWithLettuceAndOnionText: Array[String] = [
-	"Can I get a cheeseburger with lettuce and onion? No tomato!",
+	"Can I get a cheeseburger with lettuce and onion?",
 	"I want cheese, lettuce, and onion on my burger.",
 	"Give me a cheeseburger with just lettuce and onion.",
-	"Could I have a burger with cheese, lettuce, and onion only?"
+	"Could I have a burger with cheese, lettuce, and onion?"
 ]
 
 var CheeseburgerWithTomatoAndOnionText: Array[String] = [
-	"Can I get a cheeseburger with tomato and onion? No lettuce.",
+	"Can I get a cheeseburger with tomato and onion?",
 	"I want cheese, tomato, and onion on my burger.",
 	"Give me a cheeseburger with just tomato and onion.",
-	"Could I have a burger with cheese, tomato, and onion only?"
+	"Could I have a burger with cheese, tomato, and onion?"
 ]
 
 var CheeseburgerWithLettuceTomatoAndOnionText: Array[String] = [
 	"Can I get a cheeseburger with lettuce, tomato, and onion?",
 	"I want everything! Cheese, lettuce, tomato, and onion!",
-	"Give me a burger with cheese and all three vegetables.",
-	"Could I please get a cheeseburger with every toppings?"
+	"Give me a cheeseburger with all three vegetables.",
+	"Could I please get a cheeseburger with every topping?"
 ]
 
 var PattyOnlyText: Array[String] = [
