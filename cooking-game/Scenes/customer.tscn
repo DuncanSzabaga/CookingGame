@@ -40,11 +40,11 @@ transform = Transform3D(0.022311049, 0, -0.8997234, 0, 0.9, 0, 0.8997234, 0, 0.0
 mesh = SubResource("SphereMesh_xo5bu")
 
 [node name="LeftEye" type="MeshInstance3D" parent="Body/Head" unique_id=1092588052]
-transform = Transform3D(1.1666842, -0.28079852, 1.8626451e-09, 0.28079855, 1.1666843, 0, -3.7252903e-09, 9.313226e-10, 1.2, 0.43239844, 0.102723, 0.19800183)
+transform = Transform3D(1.195723, -0.101224646, -0.000233436, 0.10090615, 1.1917347, 0.09791193, -0.008027442, -0.097582586, 1.1959993, 0.37386534, 0.1021986, 0.19655034)
 mesh = SubResource("CapsuleMesh_xo5bu")
 
 [node name="RightEye" type="MeshInstance3D" parent="Body/Head" unique_id=1520025879]
-transform = Transform3D(1.1666842, -0.28079852, 1.8626451e-09, 0.28079855, 1.1666843, 0, -3.7252903e-09, 9.313226e-10, 1.2, 0.43482128, 0.102723, -0.18342419)
+transform = Transform3D(1.195255, -0.10660836, -0.00018345937, 0.10605561, 1.189264, -0.12001371, 0.010843862, 0.11952294, 1.1939839, 0.37636685, 0.103247344, -0.18487376)
 mesh = SubResource("CapsuleMesh_xo5bu")
 
 [node name="Label3D" type="Label3D" parent="." unique_id=1748203391]

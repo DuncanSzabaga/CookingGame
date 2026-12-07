@@ -153,7 +153,6 @@ func _physics_process(delta: float) -> void:
 
 	var target_velocity = _dir * walk_speed
 	
-
 	var acc = Vector3(
 		velocity.x,
 		0,

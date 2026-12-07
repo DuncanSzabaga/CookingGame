@@ -1,9 +1,8 @@
 extends CharacterBody3D
 class_name Customer
-@onready var body: MeshInstance3D = $Body
-@onready var head: MeshInstance3D = $Body/Head
 @onready var letter_display_timer_2: Timer = $LetterDisplayTimer2
 @onready var label: Label3D = $Label3D
+@onready var body_mesh: MeshInstance3D = $character/GeneralSkeleton/HumanM_BodyMesh
 
 var menuItem
 var order = []
@@ -36,8 +35,7 @@ func _ready() -> void:
 	# set customer color
 	color = Colors.get_color()
 	material.albedo_color = color
-	head.material_override = material
-	body.material_override = material
+	body_mesh.material_override = material
 	
 	# set customer order
 	menuItem = Meal.get_order()
