@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bg34x0hgrm0s2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pva4"]
+albedo_color = Color(0.4745098, 0.21568628, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_geerw"]
+material = SubResource("StandardMaterial3D_6pva4")
+height = 4.05542
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcxyn"]
+albedo_color = Color(0.4745098, 0.21568628, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6pva4"]
+material = SubResource("StandardMaterial3D_jcxyn")
+top_radius = 0.0
+bottom_radius = 0.75
+radial_segments = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_geerw"]
+albedo_color = Color(0.05319099, 0.3266107, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_b6l7d"]
+material = SubResource("StandardMaterial3D_geerw")
+radius = 1.0
+height = 2.0
+radial_segments = 8
+rings = 4
+
+[node name="Tree" type="StaticBody3D" unique_id=1787674522]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1187396567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02771, 0)
+mesh = SubResource("CylinderMesh_geerw")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1542375657]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CylinderMesh_6pva4")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=530117041]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5274656, 4.2102265, -0.21573687)
+mesh = SubResource("SphereMesh_b6l7d")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=114662670]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7611599, 3.8475642, -0.7869069)
+mesh = SubResource("SphereMesh_b6l7d")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="." unique_id=1754795124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06499988, 2.8693643, -0.40198392)
+mesh = SubResource("SphereMesh_b6l7d")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=662959020]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.548468, 3.8475642, 0.16733235)
+mesh = SubResource("SphereMesh_b6l7d")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=313612786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8238033, 3.3124006, -0.122004926)
+mesh = SubResource("SphereMesh_b6l7d")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=916723502]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52779543, 3.3124006, 0.4965474)
+mesh = SubResource("SphereMesh_b6l7d")
