@@ -130,7 +130,7 @@ func _physics_process(delta: float) -> void:
 	input = input.normalized()
 
 	if heldObject:
-		heldObject.global_position = holdPosition.global_position
+		heldObject.global_position = holdPosition.global_position + Vector3(0, 0.35, 0)
 
 	var lookingAt = raycast.get_collider()
 	if lookingAt is Customer and not lookingAt.is_talking and not lookingAt.hasTarget:
