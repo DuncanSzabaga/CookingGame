@@ -23,6 +23,7 @@ var posAdj: Vector3 = Vector3(0, 0, -1.5)
 var activeOrders = []
 
 var customerCount = 0
+var foodCount = 0
 
 func _ready() -> void:
 	print("current day: ", DayScore.current_day)

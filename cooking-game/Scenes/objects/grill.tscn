@@ -50,6 +50,8 @@ size = Vector3(3.365, 0.67, 1)
 
 [node name="Grill" type="StaticBody3D" unique_id=2003931701]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34980536, 0, 0)
+collision_layer = 3
+collision_mask = 3
 script = ExtResource("1_0eya5")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=936737443]
@@ -62,6 +64,8 @@ shape = SubResource("BoxShape3D_11ixh")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=257784582]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0.37830365, 0.8217914, 0)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2043182270]
 shape = SubResource("BoxShape3D_geerw")
