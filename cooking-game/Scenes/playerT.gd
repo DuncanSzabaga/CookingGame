@@ -51,16 +51,18 @@ func _unhandled_input(event: InputEvent) -> void:
 			if raycast.get_collider():
 				var target = raycast.get_collider()
 				if target.is_in_group("Trash"):
+					raycast.remove_exception(heldObject)
 					heldObject.queue_free()
 					heldObject = null
+					get_parent().get_parent().foodCount -= 1
 					return
-
 			heldObject.freeze = false
 			if raycast.get_collider():
 				var meal_target = raycast.get_collider()
 				if not meal_target is Meal and not meal_target.get_parent() is Meal:
 					# placing food off of the plate
-					heldObject.collision_mask = 1
+					raycast.remove_exception(heldObject)
+					#heldObject.collision_mask = 2
 					heldObject = null
 					return
 				if meal_target is Food:
@@ -70,15 +72,26 @@ func _unhandled_input(event: InputEvent) -> void:
 				meal_target.add_food_to_array(heldObject)
 				food_placed = true
 				print(meal_target.food_array)
-			heldObject.collision_mask = 1
+				get_parent().get_parent().foodCount -= 1
+			raycast.remove_exception(heldObject)
+			#heldObject.collision_mask = 1
 			heldObject = null
+			
 		else:
 			if raycast.get_collider():
 				heldObject = raycast.get_collider()
-				if heldObject.is_in_group("Food"):
+				if heldObject.is_in_group("Trash"):
+					var food_list = get_tree().get_nodes_in_group("Food")
+					for food in food_list:
+						food.queue_free()
+						get_parent().get_parent().foodCount = 0
+					heldObject = null
+					return
+				elif heldObject.is_in_group("Food"):
 					heldObject.freeze = true
-					heldObject.collision_mask = 0
-				elif heldObject.is_in_group("FoodBox"):
+					#heldObject.collision_mask = 0
+					raycast.add_exception(heldObject)
+				elif heldObject.is_in_group("FoodBox") and get_parent().get_parent().foodCount < 20:
 					foodbox_clicked = true
 					var foodbox_type = heldObject.food_type
 					var food = preload("uid://bbsel1d30850u").instantiate()
@@ -87,7 +100,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					get_tree().current_scene.add_child(food)
 					heldObject = food
 					heldObject.freeze = true
-					heldObject.collision_mask = 0
+					get_parent().get_parent().foodCount += 1
+					#heldObject.collision_mask = 0
+					raycast.add_exception(heldObject)
 				elif heldObject.is_in_group("Plates"):
 					plate_taken = true
 					var check = get_tree().current_scene.get_node_or_null("Meal")
