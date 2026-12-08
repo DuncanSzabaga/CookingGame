@@ -150,7 +150,7 @@ func _physics_process(delta: float) -> void:
 		var eyes = raycast.global_position
 		var hold = holdPosition.global_position + Vector3(0, 0.35, 0)
 		var dist = eyes.distance_to(hold)
-		if raycast.is_colliding() and abs(raycast.get_collision_normal().y) < 0.5:
+		if raycast.is_colliding():
 			dist = min(dist, eyes.distance_to(raycast.get_collision_point()) - 0.45)
 		heldObject.global_position = eyes + (hold - eyes).normalized() * max(dist, 0.3)
 	else:
