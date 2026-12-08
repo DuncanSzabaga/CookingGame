@@ -130,7 +130,16 @@ func _physics_process(delta: float) -> void:
 	input = input.normalized()
 
 	if heldObject:
-		heldObject.global_position = holdPosition.global_position + Vector3(0, 0.35, 0)
+		raycast.add_exception(heldObject)
+		raycast.force_raycast_update()
+		var eyes = raycast.global_position
+		var hold = holdPosition.global_position + Vector3(0, 0.35, 0)
+		var dist = eyes.distance_to(hold)
+		if raycast.is_colliding() and abs(raycast.get_collision_normal().y) < 0.5:
+			dist = min(dist, eyes.distance_to(raycast.get_collision_point()) - 0.45)
+		heldObject.global_position = eyes + (hold - eyes).normalized() * max(dist, 0.3)
+	else:
+		raycast.clear_exceptions()
 
 	var lookingAt = raycast.get_collider()
 	if lookingAt is Customer and not lookingAt.is_talking and not lookingAt.hasTarget:
