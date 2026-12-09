@@ -1,0 +1,13 @@
+[gd_resource type="CapsuleMesh" format=3 uid="uid://dbe2oh2oddgbe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lk3d8"]
+albedo_color = Color(0, 0.46056032, 0.8680484, 1)
+metallic = 0.32
+metallic_specular = 0.12
+
+[resource]
+material = SubResource("StandardMaterial3D_lk3d8")
+radius = 0.11
+height = 0.5
+radial_segments = 6
+rings = 1

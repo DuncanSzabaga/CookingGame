@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cb4a5824xt3tx"]
+
+[ext_resource type="Script" uid="uid://13yecbjhu6aa" path="res://Scenes/can.gd" id="1_7lw62"]
+[ext_resource type="CapsuleMesh" uid="uid://bl1ecumyvokg0" path="res://Assets/ingredients/can_yellow.tres" id="1_jqupc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b6l7d"]
+size = Vector3(0.22, 0.5, 0.22)
+
+[node name="Can" type="RigidBody3D" unique_id=977209099 groups=["Can"]]
+collision_layer = 2
+collision_mask = 2
+lock_rotation = true
+script = ExtResource("1_7lw62")
+
+[node name="CanMesh" type="MeshInstance3D" parent="." unique_id=1421588976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = ExtResource("1_jqupc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=663868218]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("BoxShape3D_b6l7d")

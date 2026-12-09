@@ -61,7 +61,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			heldObject.freeze = false
 			if raycast.get_collider():
 				var meal_target = raycast.get_collider()
-				if not meal_target is Meal and not meal_target.get_parent() is Meal:
+				if (not meal_target is Meal and not meal_target.get_parent() is Meal) or heldObject is Can:
 					# placing food off of the plate
 					raycast.remove_exception(heldObject)
 					#heldObject.collision_mask = 2
@@ -71,6 +71,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					# placing food on plate and on top of existing food
 					meal_target = meal_target.get_parent()
 					print("meal_target is Food")
+				#if heldObject is Can:
+					#raycast.remove_exception(heldObject)
+					#heldObject = null
+					#return
 				meal_target.add_food_to_array(heldObject)
 				food_placed = true
 				print(meal_target.food_array)
@@ -81,15 +85,21 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 		else:
 			if raycast.get_collider():
+				print(raycast.get_collider())
 				heldObject = raycast.get_collider()
 				if heldObject.is_in_group("Trash"):
 					var food_list = get_tree().get_nodes_in_group("Food")
+					food_list += get_tree().get_nodes_in_group("Can")
 					for food in food_list:
 						food.queue_free()
 						get_parent().get_parent().foodCount = 0
 					heldObject = null
 					return
 				elif heldObject.is_in_group("Food"):
+					heldObject.freeze = true
+					#heldObject.collision_mask = 0
+					raycast.add_exception(heldObject)
+				elif heldObject.is_in_group("Can"):
 					heldObject.freeze = true
 					#heldObject.collision_mask = 0
 					raycast.add_exception(heldObject)
@@ -101,6 +111,17 @@ func _unhandled_input(event: InputEvent) -> void:
 					food.update_food()
 					get_tree().current_scene.add_child(food)
 					heldObject = food
+					heldObject.freeze = true
+					get_parent().get_parent().foodCount += 1
+					#heldObject.collision_mask = 0
+					raycast.add_exception(heldObject)
+				elif heldObject.is_in_group("CanDispenser") and get_parent().get_parent().foodCount < 20:
+					var can_type = heldObject.can_type
+					var can = preload("uid://cb4a5824xt3tx").instantiate()
+					can.can_type = can_type
+					can.update_can()
+					get_tree().current_scene.add_child(can)
+					heldObject = can
 					heldObject.freeze = true
 					get_parent().get_parent().foodCount += 1
 					#heldObject.collision_mask = 0

@@ -38,6 +38,8 @@ Food=""
 FoodBox=""
 Plates=""
 Trash=""
+CanDispenser=""
+Can=""
 
 [input]
 

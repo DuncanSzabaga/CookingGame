@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://bhiap15ip2g8y"]
+
+[ext_resource type="Script" uid="uid://y3ediwwiuard" path="res://Scenes/objects/can_dispenser.gd" id="1_qhr2u"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_b6l7d"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_geerw"]
+size = Vector3(0.2, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pva4"]
+albedo_color = Color(0.7873638, 0, 0.01970396, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_geerw"]
+material = SubResource("StandardMaterial3D_6pva4")
+size = Vector3(0.2, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_87wtt"]
+albedo_color = Color(1.4439226e-07, 0.5059411, 0.1579727, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qhr2u"]
+material = SubResource("StandardMaterial3D_87wtt")
+size = Vector3(0.2, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ytvor"]
+albedo_color = Color(0, 0.41382456, 0.7745138, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sje6u"]
+material = SubResource("StandardMaterial3D_ytvor")
+size = Vector3(0.2, 0.2, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1wob3"]
+albedo_color = Color(0.5606296, 0.55044395, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_a6h5k"]
+material = SubResource("StandardMaterial3D_1wob3")
+size = Vector3(0.2, 0.2, 0.1)
+
+[node name="CanDispenser" type="StaticBody3D" unique_id=245068536]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=651366093]
+mesh = SubResource("BoxMesh_b6l7d")
+
+[node name="Red" type="StaticBody3D" parent="." unique_id=1160777308 groups=["CanDispenser"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.38, -0.398, 0.54)
+script = ExtResource("1_qhr2u")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Red" unique_id=1620505724 groups=["CanDispenser"]]
+shape = SubResource("BoxShape3D_geerw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Red" unique_id=89030016]
+mesh = SubResource("BoxMesh_geerw")
+
+[node name="Green" type="StaticBody3D" parent="." unique_id=181362747 groups=["CanDispenser"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1323307, -0.3983472, 0.54034615)
+script = ExtResource("1_qhr2u")
+can_type = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Green" unique_id=1239652572]
+shape = SubResource("BoxShape3D_geerw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Green" unique_id=1873670740]
+mesh = SubResource("BoxMesh_qhr2u")
+
+[node name="Blue" type="StaticBody3D" parent="." unique_id=21425618 groups=["CanDispenser"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1190419, -0.398, 0.54)
+script = ExtResource("1_qhr2u")
+can_type = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Blue" unique_id=1614194542]
+shape = SubResource("BoxShape3D_geerw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Blue" unique_id=165996387]
+mesh = SubResource("BoxMesh_sje6u")
+
+[node name="Yellow" type="StaticBody3D" parent="." unique_id=663599571 groups=["CanDispenser"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, -0.398, 0.54)
+script = ExtResource("1_qhr2u")
+can_type = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Yellow" unique_id=1920316489]
+shape = SubResource("BoxShape3D_geerw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Yellow" unique_id=1055198392]
+mesh = SubResource("BoxMesh_a6h5k")

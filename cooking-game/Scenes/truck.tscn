@@ -11,6 +11,7 @@
 [ext_resource type="TubeTrailMesh" uid="uid://fbtlrl706107" path="res://Assets/ingredients/lettuce.tres" id="5_25qpj"]
 [ext_resource type="TorusMesh" uid="uid://c0e0l5rtyia5n" path="res://Assets/ingredients/onion.tres" id="6_25qpj"]
 [ext_resource type="CylinderMesh" uid="uid://c5oye16nsxllj" path="res://Assets/ingredients/tomato.tres" id="7_vdt7f"]
+[ext_resource type="PackedScene" uid="uid://bhiap15ip2g8y" path="res://Scenes/objects/can_dispenser.tscn" id="9_n6y71"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_7nkkn"]
 
@@ -347,6 +348,9 @@ light_color = Color(1, 0.88044375, 0.6421054, 1)
 light_energy = 9.699
 area_range = 8.385
 area_attenuation = 1.701
+
+[node name="CanDispenser" parent="." unique_id=245068536 instance=ExtResource("9_n6y71")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7321452, 1.5782259, 2.4089339)
 
 [node name="Grill" parent="." unique_id=2003931701 instance=ExtResource("1_0a3wb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2054496, 0.2449368, 2.3600595)
