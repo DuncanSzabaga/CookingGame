@@ -6,6 +6,7 @@ var heldObject: Object
 var _dir := Vector3.ZERO
 
 var locked = false
+var doing_tutorial = false
 var plate_taken = false
 var foodbox_clicked = false
 var food_placed = false
@@ -39,6 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		DayScore.tutorial_active = false
 		tutorial_text.text = ""
 		locked = false
+		doing_tutorial = false
 
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 		if event.is_action_pressed("left_click"):
@@ -199,6 +201,7 @@ func _physics_process(delta: float) -> void:
 
 func playTutorial():
 	locked = true
+	doing_tutorial = true
 	skip_label.text = "Press 1 to skip tutorial"
 	tutorial_text.text = "Welcome to your first day on the job!"
 	await get_tree().create_timer(3.0, false).timeout
@@ -377,6 +380,7 @@ func playTutorial():
 
 func tutorialOff():
 	tutorial_text.text = ""
+	doing_tutorial = false
 	locked = false
 	plate_taken = false
 	foodbox_clicked = false
