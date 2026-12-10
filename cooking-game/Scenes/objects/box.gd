@@ -2,7 +2,7 @@ extends StaticBody3D
 class_name FoodBox
 
 enum FOOD_TYPES {
-	BUN,
+	BUNS,
 	PATTY,
 	UNDERCOOKED_PATTY,
 	COOKED_PATTY,
@@ -14,7 +14,7 @@ enum FOOD_TYPES {
 	TOP_BUN
 }
 
-@export var food_type: FOOD_TYPES = FOOD_TYPES.BUN
+@export var food_type: FOOD_TYPES = FOOD_TYPES.BUNS
 
 func _ready() -> void:
 	$food_label.text = FOOD_TYPES.keys()[food_type]
