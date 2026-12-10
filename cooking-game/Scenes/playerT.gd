@@ -114,8 +114,10 @@ func _unhandled_input(event: InputEvent) -> void:
 						food.food_type = 9
 						top_bun = false
 					elif foodbox_type == 0:
+						food.food_type = 0
 						top_bun = true
-					food.food_type = foodbox_type
+					else:
+						food.food_type = foodbox_type
 					food.update_food()
 					get_tree().current_scene.add_child(food)
 					heldObject = food
