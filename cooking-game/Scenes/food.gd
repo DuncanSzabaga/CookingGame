@@ -18,10 +18,10 @@ enum FOOD_TYPES {
 
 var food_mesh_array = [
 	preload("uid://1gvjffjhs2cw"), # bottom bun
-	preload("uid://btd4ch81c2s61"), # raw patty
-	preload("uid://btd4ch81c2s61"), # undercooked patty
+	preload("uid://cy2kmhtcm8kdw"), # raw patty
+	preload("uid://ccr3m6bba6wlp"), # undercooked patty
 	preload("uid://btd4ch81c2s61"), # cooked patty
-	preload("uid://btd4ch81c2s61"), # burnt patty
+	preload("uid://be8tg5ygwckkp"), # burnt patty
 	preload("uid://ca61eex70mmb3"), # cheese
 	preload("uid://hdovghbj153q"), # lettuce
 	preload("uid://drvbreo0406kh"), # onion
