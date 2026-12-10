@@ -26,7 +26,7 @@ var text = ""
 var letter_index = 0
 var is_talking = false
 
-var waiting_time = 10
+var waiting_time = 15
 var leaving = false
 
 signal orderTaken(customer)
