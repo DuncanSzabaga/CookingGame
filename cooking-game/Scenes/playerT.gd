@@ -244,6 +244,18 @@ func playTutorial():
 		tutorialOff()
 		return
 		
+	tutorial_text.text = "After the tutorial, the customer will leave after a number of seconds."
+	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
+	tutorial_text.text = "Make sure to take their order before then!"
+	await get_tree().create_timer(3.0, false).timeout
+	if not DayScore.tutorial_active:
+		tutorialOff()
+		return
+		
 	tutorial_text.text = "Press [E] to take their order. Make sure you remember it."
 	locked = false
 	while not DayScore.first_order_taken and DayScore.tutorial_active:
