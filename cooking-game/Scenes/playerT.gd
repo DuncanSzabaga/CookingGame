@@ -11,6 +11,8 @@ var plate_taken = false
 var foodbox_clicked = false
 var food_placed = false
 
+var top_bun = false
+
 @onready var camera = $CameraHolder
 @onready var raycast = camera.get_node("Camera3D/RayCast3D")
 @onready var holdPosition = camera.get_node("Camera3D/HoldPoint")
@@ -106,7 +108,13 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif heldObject.is_in_group("FoodBox") and get_parent().get_parent().foodCount < 20:
 					foodbox_clicked = true
 					var foodbox_type = heldObject.food_type
+					print("food box type: ", foodbox_type)
 					var food = preload("uid://bbsel1d30850u").instantiate()
+					if foodbox_type == 0 and top_bun:  # alternate between bottom and top bun
+						food.food_type = 9
+						top_bun = false
+					elif foodbox_type == 0:
+						top_bun = true
 					food.food_type = foodbox_type
 					food.update_food()
 					get_tree().current_scene.add_child(food)

@@ -27,7 +27,6 @@ SfxManager="*uid://b51dh2p8p4qwu"
 
 window/size/viewport_width=320
 window/size/viewport_height=240
-window/size/mode=3
 window/stretch/mode="viewport"
 window/stretch/aspect="keep_height"
 window/stretch/scale=0.5

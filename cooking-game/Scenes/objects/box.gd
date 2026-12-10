@@ -10,7 +10,8 @@ enum FOOD_TYPES {
 	CHEESE,
 	LETTUCE,
 	ONION,
-	TOMATO
+	TOMATO,
+	TOP_BUN
 }
 
 @export var food_type: FOOD_TYPES = FOOD_TYPES.BUN

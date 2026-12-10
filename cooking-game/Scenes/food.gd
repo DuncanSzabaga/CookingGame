@@ -10,21 +10,24 @@ enum FOOD_TYPES {
 	CHEESE,
 	LETTUCE,
 	ONION,
-	TOMATO
+	TOMATO,
+	TOP_BUN
 }
 
 @export var food_type: FOOD_TYPES = FOOD_TYPES.BUN
 
 var food_mesh_array = [
-	preload("uid://c8oyh7bs28q8f"),
-	preload("uid://baxltgrrkusby"),
-	preload("uid://rdgc3veay0mb"),
-	preload("uid://ctxkdojvek4db"),
-	preload("uid://cggjjgtbevsu6"),
-	preload("uid://c4yjrg0ktirfu"),
-	preload("uid://fbtlrl706107"),
-	preload("uid://c0e0l5rtyia5n"),
-	preload("uid://c5oye16nsxllj")
+	preload("uid://1gvjffjhs2cw"), # bottom bun
+	preload("uid://btd4ch81c2s61"), # raw patty
+	preload("uid://btd4ch81c2s61"), # undercooked patty
+	preload("uid://btd4ch81c2s61"), # cooked patty
+	preload("uid://btd4ch81c2s61"), # burnt patty
+	preload("uid://ca61eex70mmb3"), # cheese
+	preload("uid://hdovghbj153q"), # lettuce
+	preload("uid://drvbreo0406kh"), # onion
+	preload("uid://dgesi87fyjwbo"), # tomato
+	preload("uid://b5oyv0geqfqmc") # top bun
+	
 ]
 
 var cooking_timer = 0.0

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cnh8s8mo425sp"]
+
+[ext_resource type="ArrayMesh" uid="uid://hdovghbj153q" path="res://Assets/meshes/lettuce.tres" id="1_x061p"]
+
+[node name="Circle_006_burger_0" type="MeshInstance3D" unique_id=641633481]
+mesh = ExtResource("1_x061p")

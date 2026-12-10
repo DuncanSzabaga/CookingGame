@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dj8oa3tw2yq2i"]
+
+[ext_resource type="ArrayMesh" uid="uid://1gvjffjhs2cw" path="res://Assets/meshes/bottom_bun.tres" id="1_y85w8"]
+
+[node name="bottom_bun" type="MeshInstance3D" unique_id=2026087460]
+transform = Transform3D(0.003, 0, 0, 0, -1.3113416e-10, 0.003, 0, -0.003, -1.3113416e-10, 0, 0, 0)
+mesh = ExtResource("1_y85w8")

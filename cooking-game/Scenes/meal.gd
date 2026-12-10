@@ -4,22 +4,22 @@ class_name Meal
 var food_array = []
 
 const menuList = [
-	{"name": "Plain Burger", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.BUN]},
-	{"name": "Burger with lettuce", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.BUN]},
-	{"name": "Burger with tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
-	{"name": "Burger with onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
-	{"name": "Burger with lettuce and tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
-	{"name": "Burger with lettuce and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
-	{"name": "Burger with tomato and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
-	{"name": "Burger with lettuce, tomato, and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger with lettuce", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger with tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger with onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger with lettuce and tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger with lettuce and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger with tomato and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
-	{"name": "Cheeseburger with lettuce, tomato, and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.BUN]},
+	{"name": "Plain Burger", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Burger with lettuce", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Burger with tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Burger with onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Burger with lettuce and tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Burger with lettuce and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Burger with tomato and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Burger with lettuce, tomato, and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger with lettuce", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger with tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger with onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger with lettuce and tomato", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger with lettuce and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger with tomato and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
+	{"name": "Cheeseburger with lettuce, tomato, and onion", "order": [Food.FOOD_TYPES.BUN, Food.FOOD_TYPES.COOKED_PATTY, Food.FOOD_TYPES.CHEESE, Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO, Food.FOOD_TYPES.ONION, Food.FOOD_TYPES.TOP_BUN]},
 	{"name": "Patty only", "order": [Food.FOOD_TYPES.COOKED_PATTY]},
 	{"name": "Salad", "order": [Food.FOOD_TYPES.LETTUCE, Food.FOOD_TYPES.TOMATO]}
 ]
@@ -71,7 +71,7 @@ func grade(order: Array):
 			if food_array[0] != 0:
 				print("missing bottom bun, -3. Score is ", score)
 				score -= 3
-			if food_array[food_array.size()-1] != 0:
+			if food_array[food_array.size()-1] != 9:
 				score -= 3
 				print("missing top bun, -3. Score is ", score)
 				

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dr1trots4tlxl"]
+
+[ext_resource type="ArrayMesh" uid="uid://btd4ch81c2s61" path="res://Assets/meshes/cooked_patty.tres" id="1_ys118"]
+
+[node name="Circle_005_burger_0" type="MeshInstance3D" unique_id=32851470]
+mesh = ExtResource("1_ys118")

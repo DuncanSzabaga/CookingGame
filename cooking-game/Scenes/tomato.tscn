@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlfpxnbvsod2k"]
+
+[ext_resource type="ArrayMesh" uid="uid://dgesi87fyjwbo" path="res://Assets/meshes/tomato.tres" id="1_ho7p5"]
+
+[node name="Cylinder_008_burger_0" type="MeshInstance3D" unique_id=819948643]
+mesh = ExtResource("1_ho7p5")
