@@ -36,6 +36,7 @@ var is_cooking: bool = false
 
 func _ready() -> void:
 	$FoodItem.mesh = food_mesh_array[food_type]
+	update_food()
 	
 func _process(delta: float) -> void:
 	if is_cooking:
@@ -57,3 +58,32 @@ func _process(delta: float) -> void:
 
 func update_food():
 	$FoodItem.mesh = food_mesh_array[food_type]
+	
+	$FoodItem.position.y = 0.0
+	$CollisionShape3D.shape.height = .096
+	$CollisionShape3D/MeshInstance3D.mesh.height = .096
+	print("food type: ", food_type)
+	match food_type:
+		0: # bottom bun
+			$FoodItem.position.y = -0.015
+		1, 2, 3, 4: # Patties
+			$FoodItem.position.y = -0.125
+		5: # cheese
+			$FoodItem.position.y = 0.008
+			$CollisionShape3D.shape.height = 0.05
+			$CollisionShape3D/MeshInstance3D.mesh.height = .05
+		6: # lettuce
+			$FoodItem.position.y = -0.022
+			$CollisionShape3D.shape.height = 0.05
+			$CollisionShape3D/MeshInstance3D.mesh.height = .05
+		7: # onion
+			$FoodItem.position.y = -0.007
+			$CollisionShape3D.shape.height = 0.05
+			$CollisionShape3D/MeshInstance3D.mesh.height = .05
+		8: # tomato
+			$CollisionShape3D.shape.height = 0.05
+			$CollisionShape3D/MeshInstance3D.mesh.height = .05
+		9: # Top bun
+			$FoodItem.position.y = -0.38
+			$CollisionShape3D.shape.height = 0.17
+			$CollisionShape3D/MeshInstance3D.mesh.height = .17
