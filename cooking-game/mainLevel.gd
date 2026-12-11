@@ -8,6 +8,7 @@ extends Node3D
 @onready var dayTimer = $dayTimer
 @onready var dayClock = $clockCanvas/dayClock
 @onready var scoreLabel = $clockCanvas/scoreLabel
+@onready var dayLabel = $clockCanvas/dayLabel
 
 signal dayOver
 
@@ -41,6 +42,7 @@ func _process(_delta: float) -> void:
 		dayClock.text = "Time left: " + str(minutes) + ":0" + str(seconds)
 	else:
 		dayClock.text = "Time left: " + str(minutes) + ":" + str(seconds)
+	dayLabel.text = "Day " + str(DayScore.current_day) + "/" + str(DayScore.customers_per_level.size())
 	scoreLabel.text = "Score: " + str(DayScore.current_day_score) + "/" + str (DayScore.day_perfect_score)
 	if customerCount >= DayScore.num_customers and customersAtWindow1 == 0 and customersAtWindow2 == 0:
 		DayScore.tutorial_active = false

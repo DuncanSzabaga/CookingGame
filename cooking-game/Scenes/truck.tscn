@@ -11,7 +11,6 @@
 [ext_resource type="ArrayMesh" uid="uid://hdovghbj153q" path="res://Assets/meshes/lettuce.tres" id="5_25qpj"]
 [ext_resource type="ArrayMesh" uid="uid://drvbreo0406kh" path="res://Assets/meshes/onion.tres" id="6_25qpj"]
 [ext_resource type="ArrayMesh" uid="uid://dgesi87fyjwbo" path="res://Assets/meshes/tomato.tres" id="7_vdt7f"]
-[ext_resource type="PackedScene" uid="uid://bhiap15ip2g8y" path="res://Scenes/objects/can_dispenser.tscn" id="9_n6y71"]
 [ext_resource type="Texture2D" uid="uid://dg37ocndtxabv" path="res://Assets/textures/pexels-cottonbro-4790056.jpg" id="13_c50av"]
 [ext_resource type="Texture2D" uid="uid://c6juxdfnahw1k" path="res://Assets/screens/foodTruckFrenzy.png" id="14_n62b5"]
 [ext_resource type="Texture2D" uid="uid://c81wcwor4veks" path="res://Assets/food-rating.png" id="15_85uab"]
@@ -414,9 +413,6 @@ light_color = Color(1, 0.88044375, 0.6421054, 1)
 light_energy = 9.699
 area_range = 8.385
 area_attenuation = 1.701
-
-[node name="CanDispenser" parent="." unique_id=245068536 instance=ExtResource("9_n6y71")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 1.7321452, 1.5782259, 2.4089339)
 
 [node name="Grill" parent="." unique_id=2003931701 instance=ExtResource("1_0a3wb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2054496, 0.2449368, 2.3600595)

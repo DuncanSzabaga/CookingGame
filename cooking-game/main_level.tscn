@@ -94,6 +94,7 @@ transform = Transform3D(0.6256289, 0.77866405, 0.04765258, 0.02191168, -0.078599
 shadow_enabled = true
 
 [node name="Truck" parent="." unique_id=1179344976 instance=ExtResource("1_bhu08")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0057228804, -0.022175312, -0.0067970753)
 
 [node name="PlayerTest" parent="." unique_id=819322259 instance=ExtResource("2_05as6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8059459, 0)
@@ -152,9 +153,10 @@ offset_right = -3.0
 offset_bottom = 69.0
 grow_horizontal = 0
 size_flags_horizontal = 4
+text = "Clock"
 label_settings = SubResource("LabelSettings_he80n")
 
-[node name="scoreLabel" type="Label" parent="clockCanvas" unique_id=1417429678]
+[node name="dayLabel" type="Label" parent="clockCanvas" unique_id=1731355741]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -164,6 +166,19 @@ offset_right = -3.0
 offset_bottom = 113.0
 grow_horizontal = 0
 size_flags_horizontal = 4
+text = "Day 1/8"
+
+[node name="scoreLabel" type="Label" parent="clockCanvas" unique_id=1417429678]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -10.0
+offset_top = 42.0
+offset_right = -3.0
+offset_bottom = 134.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+text = "Score"
 label_settings = SubResource("LabelSettings_pahte")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1718097741]
