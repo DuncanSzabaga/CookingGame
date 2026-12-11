@@ -50,6 +50,9 @@ func _ready() -> void:
 	order = menuItem["order"]
 	text = OrderTexts.get_order_text(menuItem["name"])
 	
+	if DayScore.current_day > 4:
+		waiting_time = 10.0
+	
 func interact():
 	if not hasTarget:
 		if not orderShown:
@@ -59,7 +62,7 @@ func interact():
 			orderTaken.emit(self)
 			display_text(text)
 			_hide_dialogue_after_delay()
-		elif get_tree().current_scene.get_node_or_null("Meal") != null:
+		elif get_tree().current_scene.get_node_or_null("Meal") != null and not is_talking:
 			Colors.release_color(color)
 			orderWasCompleted = true
 			orderCompleted.emit(self)

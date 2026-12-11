@@ -7,8 +7,10 @@
 [ext_resource type="AudioStream" uid="uid://b3dhjph0a84q6" path="res://Assets/sounds/music/burger-level.mp3" id="5_5ymk8"]
 [ext_resource type="PackedScene" uid="uid://drhmchjye5m68" path="res://pause_menu.tscn" id="6_4mnpp"]
 [ext_resource type="Texture2D" uid="uid://dg37ocndtxabv" path="res://Assets/textures/pexels-cottonbro-4790056.jpg" id="6_5fjre"]
+[ext_resource type="Script" uid="uid://b0iqm0ns5hi83" path="res://wait_time.gd" id="6_do8ha"]
 [ext_resource type="PackedScene" uid="uid://bg34x0hgrm0s2" path="res://Scenes/objects/tree.tscn" id="6_eqmdw"]
 [ext_resource type="Shader" uid="uid://6jny47cy2u8i" path="res://shaders/ps1_post_process.gdshader" id="7_ctebd"]
+[ext_resource type="Script" uid="uid://jpbjuirvyf8q" path="res://day_timer.gd" id="8_htena"]
 [ext_resource type="Texture2D" uid="uid://blus57gts0a5f" path="res://Assets/pexels-little-visuals-1818.jpg" id="10_oeaww"]
 [ext_resource type="ArrayMesh" uid="uid://oa0jy4nwni0m" path="res://Assets/meshes/picnic-table.tres" id="11_oeaww"]
 
@@ -114,6 +116,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.633917, 1, -4.0802464)
 [node name="waitTime" type="Timer" parent="." unique_id=761201027]
 wait_time = 20.0
 autostart = true
+script = ExtResource("6_do8ha")
 
 [node name="ground" type="StaticBody3D" parent="." unique_id=149862854]
 
@@ -141,6 +144,7 @@ mesh = SubResource("BoxMesh_iaa7r")
 wait_time = 300.0
 one_shot = true
 autostart = true
+script = ExtResource("8_htena")
 
 [node name="clockCanvas" type="CanvasLayer" parent="." unique_id=80593214]
 
