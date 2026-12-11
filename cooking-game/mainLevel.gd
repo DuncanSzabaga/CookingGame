@@ -33,7 +33,7 @@ func _ready() -> void:
 	dayTimer.timeout.connect(endDay)
 	if DayScore.endless:
 		dayTimer.start(waitTime.wait_time * DayScore.num_customers + 60)
-	spawnCustomer() 
+	spawnCustomer()
 
 func _process(_delta: float) -> void:
 	var secondsLeft = int(dayTimer.time_left)
@@ -57,7 +57,11 @@ func _process(_delta: float) -> void:
 func endDay():
 	waitTime.stop()
 	dayOver.emit()
-	get_tree().change_scene_to_file("res://Scenes/level_complete_screen.tscn")
+	DayScore.calculate_end_day_score()
+	if DayScore.current_day == 8 and not DayScore.endless and DayScore.end_day_score > 75:
+		get_tree().change_scene_to_file("res://Scenes/final_screen.tscn")
+	else:
+		get_tree().change_scene_to_file("res://Scenes/level_complete_screen.tscn")
 	
 func spawnCustomer():
 	if customerCount < DayScore.num_customers:
