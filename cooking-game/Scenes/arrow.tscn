@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://h2ifx4ttrnlk"]
+
+[ext_resource type="Script" uid="uid://n73d0lfeewqk" path="res://Scripts/arrow.gd" id="1_2u0bd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7d8c7"]
+albedo_color = Color(1, 0.8627451, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3sf1n"]
+material = SubResource("StandardMaterial3D_7d8c7")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.86621094
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ski3x"]
+albedo_color = Color(1, 0.8627451, 0.2, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vvljw"]
+material = SubResource("StandardMaterial3D_ski3x")
+top_radius = 0.001
+bottom_radius = 0.3
+height = 0.4668579
+
+[node name="Arrow" type="Node3D" unique_id=236078322]
+script = ExtResource("1_2u0bd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1443283275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.011475146, 0.61266476, -0.0042757094)
+mesh = SubResource("CylinderMesh_3sf1n")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1270594477]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 3.204185e-09, -0.03665161, 0)
+mesh = SubResource("CylinderMesh_vvljw")

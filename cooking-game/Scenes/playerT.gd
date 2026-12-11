@@ -9,7 +9,6 @@ var locked = false
 var doing_tutorial = false
 var plate_taken = false
 var foodbox_clicked = false
-var food_placed = false
 
 var top_bun = false
 
@@ -78,7 +77,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					#heldObject = null
 					#return
 				meal_target.add_food_to_array(heldObject)
-				food_placed = true
+				DayScore.food_placed = true
 				print(meal_target.food_array)
 				get_parent().get_parent().foodCount -= 1
 			raycast.remove_exception(heldObject)
@@ -309,7 +308,7 @@ func playTutorial():
 		return
 		
 	tutorial_text.text = "Left click the plate while holding food to plate it."
-	while not food_placed and DayScore.tutorial_active:
+	while not DayScore.food_placed and DayScore.tutorial_active:
 		await get_tree().process_frame
 	if not DayScore.tutorial_active:
 		tutorialOff()
@@ -427,5 +426,5 @@ func tutorialOff():
 	locked = false
 	plate_taken = false
 	foodbox_clicked = false
-	food_placed = false
+	DayScore.food_placed = false
 	skip_label.text = ""

@@ -75,19 +75,23 @@ func walkTo(pos: Vector3):
 func _process(delta: float) -> void:
 	if not hasTarget and get_parent().get_node("PlayerTest").get_node("Player").doing_tutorial == false and get_parent().window1Line.find(self) == 0 and not orderWasTaken:
 		if leaving:
-			DayScore.day_perfect_score += 100
-			queue_free()
+			pass
 		else:
 			waiting_time -= delta
 			wait_timer.text = str(snapped(waiting_time, 0.01))	
 			if waiting_time <= 0:
 				wait_timer.text = ""
 				leaving = true
+				DayScore.day_perfect_score += 100
+				print("leaving")
+				Colors.release_color(color)
 				var leave_pos = position
 				leave_pos.x -= 5
 				get_parent().window1Line.erase(self)
 				get_parent().update_lines()
 				walkTo(leave_pos)
+				await get_tree().create_timer(4.0, false).timeout
+				queue_free()
 	
 func _physics_process(delta: float) -> void:
 	if hasTarget:

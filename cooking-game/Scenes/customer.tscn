@@ -617,8 +617,8 @@ modulate = Color(0, 0, 0, 1)
 outline_modulate = Color(1, 1, 1, 1)
 text = "Order
 Order"
-font_size = 36
-outline_size = 32
+font_size = 38
+outline_size = 24
 
 [node name="TimerDisplay" type="Label3D" parent="." unique_id=530427803]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6148839, 0.6884315, 0)

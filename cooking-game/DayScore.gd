@@ -12,6 +12,7 @@ var endless = false
 var first_order_taken = false
 var first_patty_cooking = false
 var order_submitted = false
+var food_placed = false
 
 var customers_per_level = [2, 4, 6, 7, 9, 11, 14, 18]
 
@@ -34,3 +35,4 @@ func reset_day():
 	order_submitted = false
 	first_patty_cooking = false
 	first_order_taken = false
+	food_placed = false
