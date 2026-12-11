@@ -31,6 +31,8 @@ func _ready() -> void:
 	print("customer count: ", DayScore.num_customers)
 	waitTime.timeout.connect(spawnCustomer)
 	dayTimer.timeout.connect(endDay)
+	if DayScore.endless:
+		dayTimer.start(waitTime.wait_time * DayScore.num_customers + 60)
 	spawnCustomer() 
 
 func _process(_delta: float) -> void:
