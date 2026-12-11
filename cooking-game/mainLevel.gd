@@ -30,7 +30,7 @@ func _ready() -> void:
 	print("current day: ", DayScore.current_day)
 	print("customer count: ", DayScore.num_customers)
 	waitTime.timeout.connect(spawnCustomer)
-	dayTimer.timeout.connect(endDay) 
+	dayTimer.timeout.connect(endDay)
 	spawnCustomer() 
 
 func _process(_delta: float) -> void:
@@ -42,7 +42,10 @@ func _process(_delta: float) -> void:
 		dayClock.text = "Time left: " + str(minutes) + ":0" + str(seconds)
 	else:
 		dayClock.text = "Time left: " + str(minutes) + ":" + str(seconds)
-	dayLabel.text = "Day " + str(DayScore.current_day) + "/" + str(DayScore.customers_per_level.size())
+	if DayScore.endless:
+		dayLabel.text = "Day " + str(DayScore.current_day)
+	else:
+		dayLabel.text = "Day " + str(DayScore.current_day) + "/" + str(DayScore.customers_per_level.size())
 	scoreLabel.text = "Score: " + str(DayScore.current_day_score) + "/" + str (DayScore.day_perfect_score)
 	if customerCount >= DayScore.num_customers and customersAtWindow1 == 0 and customersAtWindow2 == 0:
 		DayScore.tutorial_active = false
