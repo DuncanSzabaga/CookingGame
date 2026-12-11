@@ -258,7 +258,7 @@ func playTutorial():
 		tutorialOff()
 		return
 		
-	tutorial_text.text = "Press [E] to take their order. Make sure you remember it."
+	tutorial_text.text = "Press [E] to take the customer's order. Make sure you remember it!"
 	locked = false
 	while not DayScore.first_order_taken and DayScore.tutorial_active:
 		await get_tree().process_frame

@@ -2,6 +2,16 @@
 
 [ext_resource type="CylinderMesh" uid="uid://dqr8o2ux22ws8" path="res://plate.tres" id="1_pwcdu"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n6y71"]
+albedo_color = Color(0.64705884, 0.64705884, 0.64705884, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_xo5bu"]
+material = SubResource("StandardMaterial3D_n6y71")
+inner_radius = 0.48
+outer_radius = 0.51
+rings = 18
+ring_segments = 3
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_b6l7d"]
 size = Vector3(1, 0.3, 1)
 
@@ -10,29 +20,57 @@ size = Vector3(1, 0.3, 1)
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=63981199]
 mesh = ExtResource("1_pwcdu")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1138520812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018023849, 0)
+mesh = SubResource("TorusMesh_xo5bu")
+
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=2045215001]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D2" unique_id=1713931095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018023849, 0)
+mesh = SubResource("TorusMesh_xo5bu")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=1160025056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
 mesh = ExtResource("1_pwcdu")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D3" unique_id=1047644295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018023849, 0)
+mesh = SubResource("TorusMesh_xo5bu")
+
 [node name="MeshInstance3D4" type="MeshInstance3D" parent="." unique_id=154742075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
 mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D4" unique_id=1214225563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018023849, 0)
+mesh = SubResource("TorusMesh_xo5bu")
 
 [node name="MeshInstance3D5" type="MeshInstance3D" parent="." unique_id=486123539]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
 mesh = ExtResource("1_pwcdu")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D5" unique_id=1665766104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018023849, 0)
+mesh = SubResource("TorusMesh_xo5bu")
+
 [node name="MeshInstance3D6" type="MeshInstance3D" parent="." unique_id=1165343305]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
 mesh = ExtResource("1_pwcdu")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D6" unique_id=109883163]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018023849, 0)
+mesh = SubResource("TorusMesh_xo5bu")
+
 [node name="MeshInstance3D7" type="MeshInstance3D" parent="." unique_id=1035965199]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0)
 mesh = ExtResource("1_pwcdu")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D7" unique_id=1935096279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018023849, 0)
+mesh = SubResource("TorusMesh_xo5bu")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=935767458]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.01008606, 0.097033694, 0)

@@ -1,24 +1,32 @@
 [gd_scene format=3 uid="uid://bg34x0hgrm0s2"]
 
+[ext_resource type="Texture2D" uid="uid://dg37ocndtxabv" path="res://Assets/textures/pexels-cottonbro-4790056.jpg" id="1_0yjm6"]
+[ext_resource type="Texture2D" uid="uid://b6h3b78hfaegu" path="res://Assets/grass.jpg" id="2_j8h35"]
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6pva4"]
 albedo_color = Color(0.4745098, 0.21568628, 0, 1)
+albedo_texture = ExtResource("1_0yjm6")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_geerw"]
 material = SubResource("StandardMaterial3D_6pva4")
+top_radius = 0.21142578
+bottom_radius = 0.21142578
 height = 4.05542
 radial_segments = 8
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcxyn"]
 albedo_color = Color(0.4745098, 0.21568628, 0, 1)
+albedo_texture = ExtResource("1_0yjm6")
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_6pva4"]
 material = SubResource("StandardMaterial3D_jcxyn")
-top_radius = 0.0
-bottom_radius = 0.75
+top_radius = 0.001
+bottom_radius = 0.6
 radial_segments = 4
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_geerw"]
-albedo_color = Color(0.05319099, 0.3266107, 0, 1)
+albedo_color = Color(0.48890018, 0.52649075, 3.85046e-07, 1)
+albedo_texture = ExtResource("2_j8h35")
 
 [sub_resource type="SphereMesh" id="SphereMesh_b6l7d"]
 material = SubResource("StandardMaterial3D_geerw")

@@ -1,5 +1,9 @@
 [gd_resource type="CylinderMesh" format=3 uid="uid://dqr8o2ux22ws8"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8jolu"]
+albedo_color = Color(0.646029, 0.646029, 0.646029, 1)
+
 [resource]
+material = SubResource("StandardMaterial3D_8jolu")
 height = 0.025
 radial_segments = 18
